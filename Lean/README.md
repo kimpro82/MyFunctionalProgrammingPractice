@@ -18,22 +18,24 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   ./install_elan.sh
   ```
   This requires `curl` and an internet connection.
-- From this directory, run any Lean file with:
-  ```bash
-  ./run.sh <LeanFile.lean>
-  ```
-- `run.sh` uses `lean --run`; to execute a file as a program, define a `main` function in it.
-- To compile and type-check a Lean file without running it, use:
-  ```bash
-  ./check.sh <LeanFile.lean>
-  ```
-- `BasicProofs.lean` uses `#print` to show each theorem's type and proof term. `check.sh` prints a success message after the file type-checks; Lean errors are reported normally.
+- Choose how to process a Lean file:
+  - To run it as a program, use:
+    ```bash
+    ./run.sh <LeanFile.lean>
+    ```
+    `run.sh` uses `lean --run`, so the file must define a `main` function.
+  - To compile and type-check it without invoking `main`, use:
+    ```bash
+    ./check.sh <LeanFile.lean>
+    ```
+    A `main` function is not required. Lean reports any errors, and the script prints a success message after the file type-checks.
 
 
 ### \<List>
 
 - [Basic Proofs (2026.11.29)](#basic-proofs-20261129)
 - [Fibonacci Sequence (2026.11.23)](#fibonacci-sequence-20261123)
+
 
 
 ## [Basic Proofs (2026.11.29)](#list)
