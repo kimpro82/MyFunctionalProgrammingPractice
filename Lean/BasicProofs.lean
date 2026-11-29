@@ -23,7 +23,12 @@ theorem double_neg_intro (P : Prop) : P → ¬¬P := by
 
 -- Print each theorem's type and proof term when this file is checked.
 #print add_comm_demo
+#eval IO.println ""
 #print imp_first
+#eval IO.println ""
 #print add_zero_demo
+#eval IO.println ""
 #print and_symm
+#eval IO.println ""
 #print double_neg_intro
+#eval IO.println ""
