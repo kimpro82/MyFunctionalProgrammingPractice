@@ -20,3 +20,10 @@ theorem and_symm (P Q : Prop) : P ∧ Q → Q ∧ P := by
 theorem double_neg_intro (P : Prop) : P → ¬¬P := by
   intro hP hNotP
   exact hNotP hP
+
+-- Print each theorem's type and proof term when this file is checked.
+#print add_comm_demo
+#print imp_first
+#print add_zero_demo
+#print and_symm
+#print double_neg_intro
