@@ -1,3 +1,13 @@
+/-!
+# Basic Proofs / 2026.11.29
+
+A beginner-friendly collection of five Lean 4 proofs using only the standard
+library. The examples demonstrate applying a theorem, introducing assumptions,
+reflexivity, conjunction symmetry, and constructive double-negation
+introduction. The `#print` commands display each theorem's type and proof term
+when this file is checked.
+-/
+
 -- `exact` applies the standard-library commutativity theorem.
 theorem add_comm_demo (a b : Nat) : a + b = b + a := by
   exact Nat.add_comm a b
