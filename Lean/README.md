@@ -23,6 +23,10 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   ./run.sh <LeanFile.lean>
   ```
 - `run.sh` uses `lean --run`; to execute a file as a program, define a `main` function in it.
+- To compile and type-check a Lean file without running it, use:
+  ```bash
+  ./check.sh <LeanFile.lean>
+  ```
 
 
 ### \<List>
