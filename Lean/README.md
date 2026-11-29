@@ -27,6 +27,7 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   ```bash
   ./check.sh <LeanFile.lean>
   ```
+- `check.sh` prints a success message when the file type-checks; Lean errors are reported normally.
 
 
 ### \<List>
