@@ -18,16 +18,97 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   ./install_elan.sh
   ```
   This requires `curl` and an internet connection.
-- From this directory, run any Lean file with:
-  ```bash
-  ./run.sh <LeanFile.lean>
-  ```
-- `run.sh` uses `lean --run`; to execute a file as a program, define a `main` function in it.
+- Choose how to process a Lean file:
+  - To run it as a program, use:
+    ```bash
+    ./run.sh <LeanFile.lean>
+    ```
+    `run.sh` uses `lean --run`, so the file must define a `main` function.
+  - To compile and type-check it without invoking `main`, use:
+    ```bash
+    ./check.sh <LeanFile.lean>
+    ```
+    A `main` function is not required. Lean reports any errors, and the script prints a success message after the file type-checks.
 
 
 ### \<List>
 
+- [Basic Proofs (2026.11.29)](#basic-proofs-20261129)
 - [Fibonacci Sequence (2026.11.23)](#fibonacci-sequence-20261123)
+
+
+
+## [Basic Proofs (2026.11.29)](#list)
+
+- Demonstrate five beginner-level Lean proofs using only the standard library
+- Show each theorem's type and proof term with `#print`
+- Code and Output
+  <details>
+    <summary>Code : BasicProofs.lean</summary>
+
+  ```lean
+  /-!
+  ……
+  -/
+
+  -- `exact` applies the standard-library commutativity theorem.
+  theorem add_comm_demo (a b : Nat) : a + b = b + a := by
+    exact Nat.add_comm a b
+
+  -- `intro` introduces the propositions and hypotheses; `exact` returns the first proof.
+  theorem imp_first (P Q : Prop) : P → Q → P := by
+    intro hP hQ
+    exact hP
+
+  -- `rfl` closes this equality because addition by zero reduces definitionally.
+  theorem add_zero_demo (n : Nat) : n + 0 = n := by
+    rfl
+
+  -- The pair constructor rebuilds the conjunction with its two proofs reversed.
+  theorem and_symm (P Q : Prop) : P ∧ Q → Q ∧ P := by
+    intro h
+    exact ⟨h.2, h.1⟩
+
+  -- Assume the negation and apply it to the proof of `P` to derive `False`.
+  theorem double_neg_intro (P : Prop) : P → ¬¬P := by
+    intro hP hNotP
+    exact hNotP hP
+
+  -- Print each theorem's type and proof term when this file is checked.
+  #print add_comm_demo
+  #eval IO.println ""
+  #print imp_first
+  #eval IO.println ""
+  #print add_zero_demo
+  #eval IO.println ""
+  #print and_symm
+  #eval IO.println ""
+  #print double_neg_intro
+  #eval IO.println ""
+  ```
+  </details>
+  <details open="">
+    <summary>Output</summary>
+
+  ```text
+  theorem add_comm_demo : ∀ (a b : Nat), a + b = b + a :=
+  fun a b => Nat.add_comm a b
+
+  theorem imp_first : ∀ (P Q : Prop), P → Q → P :=
+  fun P Q hP hQ => hP
+
+  theorem add_zero_demo : ∀ (n : Nat), n + 0 = n :=
+  fun n => Eq.refl (n + 0)
+
+  theorem and_symm : ∀ (P Q : Prop), P ∧ Q → Q ∧ P :=
+  fun P Q h => ⟨h.right, h.left⟩
+
+  theorem double_neg_intro : ∀ (P : Prop), P → ¬¬P :=
+  fun P hP hNotP => hNotP hP
+
+  Lean check passed: BasicProofs.lean
+  ```
+  </details>
 
 
 ## [Fibonacci Sequence (2026.11.23)](#list)
