@@ -31,7 +31,6 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
     A `main` function is not required. Lean reports any errors, and the script prints a success message after the file type-checks.
 - Build and run the isolated Aesop/Batteries project from its subdirectory:
   ```bash
-  cd AppliedLogic
   lake build
   ./run_lake.sh Main.lean
   ```
