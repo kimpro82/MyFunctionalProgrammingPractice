@@ -30,6 +30,8 @@ theorem universalMortalityRule {person} (human : Human person) :
   allHumansAreMortal person human
 
 theorem socratesIsMortal : Mortal .socrates := by
+  set_option trace.aesop true in
+  set_option trace.aesop.proof true in
   aesop
 
 -- A four-link universal chain is solved by repeatedly instantiating implications.
@@ -45,6 +47,7 @@ theorem parameterizedSyllogism (person : Person)
   aesop
 
 #print axioms socratesIsMortal
+#print socratesIsMortal
 #print axioms categoricalChain
 
 end Syllogisms
