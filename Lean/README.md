@@ -29,12 +29,26 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
     ./check.sh <LeanFile.lean>
     ```
     A `main` function is not required. Lean reports any errors, and the script prints a success message after the file type-checks.
+- Build the Aesop/Batteries logic examples from this directory with:
+  ```bash
+  lake build
+  ```
+  The Lake project uses Lean 4.36.0, Batteries, and Aesop; it does not depend on Mathlib.
 
 
 ### \<List>
 
 - [Basic Proofs (2026.11.29)](#basic-proofs-20261129)
 - [Fibonacci Sequence (2026.11.23)](#fibonacci-sequence-20261123)
+- [Automated Logic Search](#automated-logic-search)
+
+## Automated Logic Search
+
+- [Syllogisms.lean](./Syllogisms.lean): universal chains and explicit versus axiom-based premises
+- [DetectiveDeduction.lean](./DetectiveDeduction.lean): suspect evidence with scoped safe and unsafe Aesop rules
+- [EthicsConsistency.lean](./EthicsConsistency.lean): normative conflicts, boundary conditions, and axiom audits
+- [SocialAssumptions.lean](./SocialAssumptions.lean): expose an implementation premise missing from an incentive-only model
+- [Main.lean](./Main.lean): imports every scenario as the Lake build entry point
 
 
 
