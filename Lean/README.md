@@ -38,9 +38,11 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
 
 ### \<List>
 
+- [Applied Logic (2026.12.09)](#applied-logic-20261209)
 - [Basic Proofs (2026.11.29)](#basic-proofs-20261129)
 - [Fibonacci Sequence (2026.11.23)](#fibonacci-sequence-20261123)
-- [Applied Logic (2026.12.09)](#applied-logic-20261209)
+
+
 
 ## [Applied Logic (2026.12.09)](#list)
 
@@ -58,50 +60,7 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   lake build
   ./run_lake.sh Main.lean
   ```
-- Code and Output
-  <details>
-    <summary>Code : Main.lean</summary>
-
-  ```lean
-  import Syllogisms
-  import DetectiveDeduction
-  import EthicsConsistency
-  import SocialAssumptions
-
-  /-!
-  # Applied Logic Main / 2026.12.09
-
-  Import each scenario and print one representative proof term under a
-  descriptive heading.
-  -/
-
-  -- Print a single title before the scenario summaries.
-  #eval IO.println "================================"
-  #eval IO.println "Applied Logic: Proof Summaries"
-  #eval IO.println "================================"
-  #eval IO.println ""
-
-  -- Keep the printed proof terms grouped by scenario.
-  #eval IO.println "=== Syllogisms ==="
-  #print Syllogisms.socratesIsMortal
-  #eval IO.println ""
-
-  #eval IO.println "=== Detective Deduction ==="
-  #print DetectiveDeduction.identifySuspect
-  #eval IO.println ""
-
-  #eval IO.println "=== Ethics Consistency ==="
-  #print EthicsConsistency.boundaryConflict
-  #eval IO.println ""
-
-  #eval IO.println "=== Social Assumptions ==="
-  #print SocialAssumptions.outcomeWithExplicitMechanism
-  #eval IO.println ""
-
-  def main : IO Unit := do
-    IO.println "Lean logic practice modules compiled successfully."
-  ```
-  </details>
+- Results
   <details open="">
     <summary>Output</summary>
 
