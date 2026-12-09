@@ -2,11 +2,11 @@ import Aesop
 import Batteries
 
 /-!
-# Normative rule consistency
+# Ethics Consistency / 2026.12.09
 
-The first theorem audits a deliberate conflict when both rules apply. A
-confidentiality waiver supplies an explicit boundary where permission is
-consistent with the absence of a prohibition.
+This model separates permission, obligation, and prohibition. Applying
+whistleblower protection and confidentiality together creates a conflict;
+waiving confidentiality provides a consistent boundary case.
 -/
 
 namespace EthicsConsistency
@@ -20,6 +20,8 @@ axiom ConfidentialityApplies : Prop
 axiom Permitted : Action → Prop
 axiom Obliged : Action → Prop
 axiom Forbidden : Action → Prop
+
+-- These policy premises intentionally expose the assumptions being audited.
 axiom protectionObligesDisclosure :
   WhistleblowerProtected → Obliged .discloseProtectedInformation
 
@@ -32,6 +34,7 @@ axiom forbiddenExcludesPermission :
 axiom forbiddenRequiresConfidentiality :
   Forbidden .discloseProtectedInformation → ConfidentialityApplies
 
+-- Register the policy implications as safe Aesop rules.
 @[aesop safe]
 theorem protectionPermissionRule :
     WhistleblowerProtected → Permitted .discloseProtectedInformation :=
@@ -57,6 +60,7 @@ theorem whistleblowerDuty (whistleblower : WhistleblowerProtected) :
     Obliged .discloseProtectedInformation :=
   protectionObligesDisclosure whistleblower
 
+-- Both rules apply here, so permission and prohibition contradict.
 theorem boundaryConflict (whistleblower : WhistleblowerProtected)
     (confidential : ConfidentialityApplies) : False := by
   have permitted : Permitted .discloseProtectedInformation := by
@@ -65,6 +69,7 @@ theorem boundaryConflict (whistleblower : WhistleblowerProtected)
     aesop
   exact forbiddenExcludesPermission forbidden permitted
 
+-- When confidentiality is waived, disclosure is permitted and not forbidden.
 theorem permissionUnderWaiver (whistleblower : WhistleblowerProtected)
     (waived : ¬ ConfidentialityApplies) :
     Permitted .discloseProtectedInformation ∧
@@ -74,6 +79,7 @@ theorem permissionUnderWaiver (whistleblower : WhistleblowerProtected)
   · intro forbidden
     exact waived (forbiddenRequiresConfidentiality forbidden)
 
+-- Display the policy assumptions used in both boundary cases.
 #print axioms boundaryConflict
 #print axioms permissionUnderWaiver
 

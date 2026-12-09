@@ -2,11 +2,11 @@ import Aesop
 import Batteries
 
 /-!
-# Missing-premise detection in a social model
+# Social Assumptions / 2026.12.09
 
-The search for implementation below intentionally fails with only the stated
-incentive. The named institutional bridge is the additional premise needed
-before the outcome rule can be applied.
+The model distinguishes policy adoption from implementation. An incentive
+alone does not establish implementation, so the outcome proof must use the
+explicit institutional bridge.
 -/
 
 namespace SocialAssumptions
@@ -16,15 +16,18 @@ axiom PolicyAdopted : Prop
 axiom Implemented : Prop
 axiom ImprovedOutcome : Prop
 
+-- Incentives promote adoption and provide an explicit implementation premise.
 axiom incentivePromotesAdoption : Incentive → PolicyAdopted
 axiom incentiveSuppliesImplementation : Incentive → Implemented
 axiom policyEffect : PolicyAdopted → Implemented → ImprovedOutcome
 
+-- This unsafe rule branches into adoption and implementation subgoals.
 @[aesop unsafe]
 theorem adoptionAndImplementationImproveOutcome :
     PolicyAdopted → Implemented → ImprovedOutcome :=
   policyEffect
 
+-- The failed search isolates implementation as the missing premise.
 theorem outcomeWithExplicitMechanism (incentive : Incentive) :
     ImprovedOutcome := by
   have adopted : PolicyAdopted := incentivePromotesAdoption incentive
@@ -36,6 +39,7 @@ theorem outcomeWithExplicitMechanism (incentive : Incentive) :
     aesop
   exact outcome
 
+-- Audit the assumptions required for the claimed outcome.
 #print axioms outcomeWithExplicitMechanism
 
 end SocialAssumptions

@@ -3,11 +3,20 @@ import DetectiveDeduction
 import EthicsConsistency
 import SocialAssumptions
 
+/-!
+# Applied Logic Main / 2026.12.09
+
+Import each scenario and print one representative proof term under a
+descriptive heading.
+-/
+
+-- Print a single title before the scenario summaries.
 #eval IO.println "================================"
 #eval IO.println "Applied Logic: Proof Summaries"
 #eval IO.println "================================"
 #eval IO.println ""
 
+-- Keep the printed proof terms grouped by scenario.
 #eval IO.println "=== Syllogisms ==="
 #print Syllogisms.socratesIsMortal
 #eval IO.println ""

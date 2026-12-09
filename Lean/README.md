@@ -45,11 +45,12 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
 ## [Applied Logic (2026.12.09)](#list)
 
 - Practice automated proof search with Aesop and standard utilities from Batteries, without Mathlib
+- Each module starts with a dated docstring; comments explain the scenario premises and the purpose of its proof tactics.
 - Model four kinds of everyday reasoning:
-  - [Syllogisms.lean](./AppliedLogic/Syllogisms.lean): classical and multi-step syllogisms
-  - [DetectiveDeduction.lean](./AppliedLogic/DetectiveDeduction.lean): suspect evidence with scoped safe and unsafe Aesop rules
-  - [EthicsConsistency.lean](./AppliedLogic/EthicsConsistency.lean): normative conflicts and boundary conditions
-  - [SocialAssumptions.lean](./AppliedLogic/SocialAssumptions.lean): identify a missing implementation premise
+  - [Syllogisms.lean](./AppliedLogic/Syllogisms.lean): chain universal implications and compare named premises with explicit theorem parameters
+  - [DetectiveDeduction.lean](./AppliedLogic/DetectiveDeduction.lean): use safe alibi rules and an unsafe branching rule to identify suspects
+  - [EthicsConsistency.lean](./AppliedLogic/EthicsConsistency.lean): derive a normative conflict and verify a confidentiality-waiver boundary
+  - [SocialAssumptions.lean](./AppliedLogic/SocialAssumptions.lean): expose the implementation premise needed to derive a policy outcome
 - [Main.lean](./AppliedLogic/Main.lean) prints a proof term from each scenario
 - Build and run from this directory:
   ```bash
@@ -67,11 +68,20 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   import EthicsConsistency
   import SocialAssumptions
 
+  /-!
+  # Applied Logic Main / 2026.12.09
+
+  Import each scenario and print one representative proof term under a
+  descriptive heading.
+  -/
+
+  -- Print a single title before the scenario summaries.
   #eval IO.println "================================"
   #eval IO.println "Applied Logic: Proof Summaries"
   #eval IO.println "================================"
   #eval IO.println ""
 
+  -- Keep the printed proof terms grouped by scenario.
   #eval IO.println "=== Syllogisms ==="
   #print Syllogisms.socratesIsMortal
   #eval IO.println ""
