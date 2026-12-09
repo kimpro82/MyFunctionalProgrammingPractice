@@ -29,11 +29,13 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
     ./check.sh <LeanFile.lean>
     ```
     A `main` function is not required. Lean reports any errors, and the script prints a success message after the file type-checks.
-- Build the Aesop/Batteries logic project from its subdirectory with:
+- Build and run the isolated Aesop/Batteries project from its subdirectory:
   ```bash
-  cd AppliedLogic && lake build
+  cd AppliedLogic
+  lake build
+  ./run_lake.sh Main.lean
   ```
-  The isolated Lake project uses Lean 4.36.0, Batteries, and Aesop; it does not depend on Mathlib.
+  `run_lake.sh` uses `lake env lean --run`, so the selected file must define `main`; `Main.lean` is the project entry point. To type-check an individual scenario file that has no `main`, use `lake env lean <LeanFile.lean>` instead. The isolated Lake project uses Lean 4.36.0, Batteries, and Aesop; it does not depend on Mathlib.
 
 
 ### \<List>
