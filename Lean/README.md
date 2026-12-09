@@ -40,15 +40,93 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
 
 - [Basic Proofs (2026.11.29)](#basic-proofs-20261129)
 - [Fibonacci Sequence (2026.11.23)](#fibonacci-sequence-20261123)
-- [Automated Logic Search](#automated-logic-search)
+- [Applied Logic (2026.12.09)](#applied-logic-20261209)
 
-## Automated Logic Search
+## [Applied Logic (2026.12.09)](#list)
 
-- [Syllogisms.lean](./AppliedLogic/Syllogisms.lean): classical and multi-step syllogisms
-- [DetectiveDeduction.lean](./AppliedLogic/DetectiveDeduction.lean): suspect evidence with scoped safe and unsafe Aesop rules
-- [EthicsConsistency.lean](./AppliedLogic/EthicsConsistency.lean): normative conflicts, boundary conditions, and axiom audits
-- [SocialAssumptions.lean](./AppliedLogic/SocialAssumptions.lean): expose an implementation premise missing from an incentive-only model
-- [Main.lean](./AppliedLogic/Main.lean): imports every scenario as the Lake executable entry point
+- Practice automated proof search with Aesop and standard utilities from Batteries, without Mathlib
+- Model four kinds of everyday reasoning:
+  - [Syllogisms.lean](./AppliedLogic/Syllogisms.lean): classical and multi-step syllogisms
+  - [DetectiveDeduction.lean](./AppliedLogic/DetectiveDeduction.lean): suspect evidence with scoped safe and unsafe Aesop rules
+  - [EthicsConsistency.lean](./AppliedLogic/EthicsConsistency.lean): normative conflicts and boundary conditions
+  - [SocialAssumptions.lean](./AppliedLogic/SocialAssumptions.lean): identify a missing implementation premise
+- [Main.lean](./AppliedLogic/Main.lean) prints a proof term from each scenario
+- Build and run from this directory:
+  ```bash
+  cd AppliedLogic
+  lake build
+  ./run_lake.sh Main.lean
+  ```
+- Code and Output
+  <details>
+    <summary>Code : Main.lean</summary>
+
+  ```lean
+  import Syllogisms
+  import DetectiveDeduction
+  import EthicsConsistency
+  import SocialAssumptions
+
+  #eval IO.println "================================"
+  #eval IO.println "Applied Logic: Proof Summaries"
+  #eval IO.println "================================"
+  #eval IO.println ""
+
+  #eval IO.println "=== Syllogisms ==="
+  #print Syllogisms.socratesIsMortal
+  #eval IO.println ""
+
+  #eval IO.println "=== Detective Deduction ==="
+  #print DetectiveDeduction.identifySuspect
+  #eval IO.println ""
+
+  #eval IO.println "=== Ethics Consistency ==="
+  #print EthicsConsistency.boundaryConflict
+  #eval IO.println ""
+
+  #eval IO.println "=== Social Assumptions ==="
+  #print SocialAssumptions.outcomeWithExplicitMechanism
+  #eval IO.println ""
+
+  def main : IO Unit := do
+    IO.println "Lean logic practice modules compiled successfully."
+  ```
+  </details>
+  <details open="">
+    <summary>Output</summary>
+
+  ```text
+  ================================
+  Applied Logic: Proof Summaries
+  ================================
+
+  === Syllogisms ===
+  theorem Syllogisms.socratesIsMortal : Syllogisms.Mortal Syllogisms.Person.socrates :=
+  Syllogisms.universalMortalityRule Syllogisms.socratesHumanPremise
+
+  === Detective Deduction ===
+  theorem DetectiveDeduction.identifySuspect : ∀ {s : DetectiveDeduction.Suspect},
+    DetectiveDeduction.AtScene s → DetectiveDeduction.HasMotive s → DetectiveDeduction.Culprit s :=
+  fun {s} scene motive => DetectiveDeduction.sceneAndMotiveRule scene motive
+
+  === Ethics Consistency ===
+  theorem EthicsConsistency.boundaryConflict : EthicsConsistency.WhistleblowerProtected →
+    EthicsConsistency.ConfidentialityApplies → False :=
+  fun whistleblower confidential =>
+    have permitted := EthicsConsistency.protectionPermissionRule whistleblower;
+    have forbidden := EthicsConsistency.confidentialityProhibitionRule confidential;
+    EthicsConsistency.forbiddenExcludesPermission forbidden permitted
+
+  === Social Assumptions ===
+  theorem SocialAssumptions.outcomeWithExplicitMechanism : SocialAssumptions.Incentive →
+    SocialAssumptions.ImprovedOutcome :=
+  fun incentive =>
+    have adopted := SocialAssumptions.incentivePromotesAdoption incentive;
+    have implemented := SocialAssumptions.incentiveSuppliesImplementation incentive;
+    have outcome := SocialAssumptions.adoptionAndImplementationImproveOutcome adopted implemented;
+    outcome
+  ```
+  </details>
 
 
 
