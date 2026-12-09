@@ -44,11 +44,7 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
 
 ## Automated Logic Search
 
-- [Syllogisms.lean](./Syllogisms.lean): universal chains and explicit versus axiom-based premises
-- [DetectiveDeduction.lean](./DetectiveDeduction.lean): suspect evidence with scoped safe and unsafe Aesop rules
-- [EthicsConsistency.lean](./EthicsConsistency.lean): normative conflicts, boundary conditions, and axiom audits
-- [SocialAssumptions.lean](./SocialAssumptions.lean): expose an implementation premise missing from an incentive-only model
-- [Main.lean](./Main.lean): imports every scenario as the Lake build entry point
+- [Syllogisms.lean](./Syllogisms.lean): all four logic scenarios and the Lake executable entry point
 
 
 
