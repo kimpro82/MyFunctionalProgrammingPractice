@@ -9,6 +9,7 @@ Summarize the concrete binary expansions and representative theorems.
 -/
 
 def main : IO Unit := do
+  IO.println ""
   IO.println "========================================"
   IO.println "Lean Proof Search: Binary Representation"
   IO.println "========================================"

@@ -22,7 +22,4 @@ theorem equal_values_have_equal_canonical_expansions (n m : Nat)
   cases h
   rfl
 
-#print axioms BinaryExistence.exists_binary_expansion
-#print axioms canonical_expansion_unique
-
 end BinaryUniqueness
