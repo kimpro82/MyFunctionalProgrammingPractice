@@ -39,9 +39,61 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
 
 ### \<List>
 
+- [Proof Search (2026.12.10)](#proof-search-20261210)
 - [Applied Logic (2026.12.09)](#applied-logic-20261209)
 - [Basic Proofs (2026.11.29)](#basic-proofs-20261129)
 - [Fibonacci Sequence (2026.11.23)](#fibonacci-sequence-20261123)
+
+
+
+## [Proof Search (2026.12.10)](#list)
+
+- Practice Aesop proof search and Lean theorem inspection with a lightweight Lake project using Batteries and Aesop, without Mathlib.
+- Each Lean module has a dated docstring and comments describing its definitions and proof strategy.
+- Model binary expansions as exponent lists stored least-significant exponent first:
+  - [BinaryExistence.lean](./ProofSearch/BinaryExistence.lean): recursively construct an expansion using parity and division by two, prove its value, and check concrete examples with Aesop
+  - [BinaryUniqueness.lean](./ProofSearch/BinaryUniqueness.lean): establish equality for lists assumed to be the canonical output of the expansion function; this is not uniqueness for arbitrary equal-valued exponent lists
+  - [SearchTuning.lean](./ProofSearch/SearchTuning.lean): register a deterministic constructor as an Aesop safe rule and solve example goals
+  - [AxiomAudit.lean](./ProofSearch/AxiomAudit.lean): inspect the axioms used by selected theorems
+- [Main.lean](./ProofSearch/Main.lean) prints a representative checked theorem and proof term from each topic.
+- Build and run from this directory:
+  ```bash
+  cd ProofSearch
+  ./run_lake.sh Main.lean
+  ```
+- Run the axiom audit separately:
+  ```bash
+  cd ProofSearch
+  lake env lean AxiomAudit.lean
+  ```
+- Results
+  <details open="">
+    <summary>Output</summary>
+
+  ```text
+  ===================================================
+  Lean Proof Search Practice: Binary Expansion Proofs
+  ===================================================
+
+  === Binary Existence ===
+  theorem BinaryExistence.exists_binary_expansion : ∀ (n : Nat),
+    ∃ exponents, BinaryExistence.valueOfExponents exponents = n :=
+  fun n => Exists.intro (BinaryExistence.exponents n) (BinaryExistence.exponents_value n)
+
+  === Concrete Example ===
+  theorem BinaryExistence.concrete_binary_7 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 7) = 7 :=
+  BinaryExistence.exponents_value 7
+
+  === Canonical Uniqueness ===
+  theorem BinaryUniqueness.canonical_expansion_unique : ∀ (n : Nat) (left right : List Nat),
+    left = BinaryExistence.exponents n → right = BinaryExistence.exponents n → left = right :=
+  fun n left right hleft hright => Eq.symm hleft ▸ Eq.symm hright ▸ of_eq_true (eq_self (BinaryExistence.exponents n))
+
+  === Aesop Rule Search ===
+  theorem SearchTuning.hasPropertyZero : SearchTuning.HasProperty 0 :=
+  SearchTuning.HasProperty.base
+  ```
+  </details>
 
 
 
