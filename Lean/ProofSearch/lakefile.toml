@@ -1,0 +1,22 @@
+name = "leanProofSearchPractice"
+version = "0.1.0"
+defaultTargets = ["leanProofSearchPractice"]
+
+[[require]]
+name = "batteries"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "aesop"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "LeanProofSearch"
+srcDir = "."
+roots = ["BinaryExistence", "BinaryUniqueness", "SearchTuning", "Main"]
+
+[[lean_exe]]
+name = "leanProofSearchPractice"
+root = "Main"
