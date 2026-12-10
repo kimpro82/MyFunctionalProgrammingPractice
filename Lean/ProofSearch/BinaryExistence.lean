@@ -15,6 +15,17 @@ def valueOfExponents : List Nat → Nat
   | [] => 0
   | exponent :: rest => 2 ^ exponent + valueOfExponents rest
 
+/-- Raising every exponent by one doubles the represented value. -/
+theorem valueOfExponents_map_succ (xs : List Nat) :
+    valueOfExponents (xs.map (· + 1)) = 2 * valueOfExponents xs := by
+  induction xs with
+  | nil => rfl
+  | cons exponent rest ih =>
+      simp only [List.map_cons, valueOfExponents]
+      rw [ih]
+      simp [pow_succ]
+      omega
+
 /-- The binary expansion, stored least-significant exponent first. -/
 def exponents : Nat → List Nat
   | 0 => []
@@ -25,20 +36,21 @@ termination_by n => n
 decreasing_by
   all_goals omega
 
-theorem exponents_value (n : Nat) : valueOfExponents (exponents n) = n := by
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
-      cases n with
-      | zero => rfl
-      | succ k =>
-          simp only [exponents]
-          split
-          · simp only [valueOfExponents, List.map]
-            rw [ih ((k + 1) / 2) (by omega)]
-            omega
-          · simp only [valueOfExponents, List.map]
-            rw [ih ((k + 1) / 2) (by omega)]
-            omega
+theorem exponents_value : ∀ n, valueOfExponents (exponents n) = n
+  | 0 => by rfl
+  | n + 1 => by
+      simp only [exponents]
+      split
+      · simp only [valueOfExponents]
+        rw [valueOfExponents_map_succ, exponents_value ((n + 1) / 2)]
+        simp
+        omega
+      · rw [valueOfExponents_map_succ, exponents_value ((n + 1) / 2)]
+        simp
+        omega
+termination_by n => n
+decreasing_by
+  all_goals omega
 
 theorem exists_binary_expansion (n : Nat) :
     ∃ exponents, valueOfExponents exponents = n := by

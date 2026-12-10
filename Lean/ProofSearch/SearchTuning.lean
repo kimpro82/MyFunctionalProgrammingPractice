@@ -12,14 +12,14 @@ namespace SearchTuning
 inductive HasProperty : Nat → Prop where
   | base : HasProperty 0
 
+attribute [aesop safe] HasProperty.base
+
 theorem hasPropertyZero : HasProperty 0 := by
   aesop
 
 theorem implication_chain (P Q R : Prop) (hp : P) (h₁ : P → Q)
     (h₂ : Q → R) : R := by
   aesop
-
-attribute [aesop safe] hasPropertyZero
 
 example : HasProperty 0 := by
   aesop
