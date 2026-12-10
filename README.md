@@ -45,6 +45,7 @@
 
 ## [My Lean Practice](#list)
 
+- [Applied Logic (2026.12.09)](/Lean/README.md#applied-logic-20261209)
 - [Basic Proofs (2026.11.29)](/Lean/README.md#basic-proofs-20261129)
 - [Fibonacci Sequence (2026.11.23)](/Lean/README.md#fibonacci-sequence-20261123)
 

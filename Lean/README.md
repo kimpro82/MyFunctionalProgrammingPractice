@@ -18,7 +18,7 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   ./install_elan.sh
   ```
   This requires `curl` and an internet connection.
-- Choose how to process a Lean file:
+- Choose how to process a Lean file in a vanilla Lean environment without Batteries:
   - To run it as a program, use:
     ```bash
     ./run.sh <LeanFile.lean>
@@ -29,12 +29,76 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
     ./check.sh <LeanFile.lean>
     ```
     A `main` function is not required. Lean reports any errors, and the script prints a success message after the file type-checks.
+- Build and run the isolated Aesop/Batteries project from its subdirectory:
+  ```bash
+  lake build
+  ./run_lake.sh Main.lean
+  ```
+  `run_lake.sh` uses `lake env lean --run`, so the selected file must define `main`; `Main.lean` is the project entry point. To type-check an individual scenario file that has no `main`, use `lake env lean <LeanFile.lean>` instead. The isolated Lake project uses Lean 4.36.0, Batteries, and Aesop; it does not depend on Mathlib.
 
 
 ### \<List>
 
+- [Applied Logic (2026.12.09)](#applied-logic-20261209)
 - [Basic Proofs (2026.11.29)](#basic-proofs-20261129)
 - [Fibonacci Sequence (2026.11.23)](#fibonacci-sequence-20261123)
+
+
+
+## [Applied Logic (2026.12.09)](#list)
+
+- Practice automated proof search with Aesop and standard utilities from Batteries, without Mathlib
+- Each module starts with a dated docstring; comments explain the scenario premises and the purpose of its proof tactics.
+- Model four kinds of everyday reasoning:
+  - [Syllogisms.lean](./AppliedLogic/Syllogisms.lean): chain universal implications and compare named premises with explicit theorem parameters
+  - [DetectiveDeduction.lean](./AppliedLogic/DetectiveDeduction.lean): use safe alibi rules and an unsafe branching rule to identify suspects
+  - [EthicsConsistency.lean](./AppliedLogic/EthicsConsistency.lean): derive a normative conflict and verify a confidentiality-waiver boundary
+  - [SocialAssumptions.lean](./AppliedLogic/SocialAssumptions.lean): expose the implementation premise needed to derive a policy outcome
+- [Main.lean](./AppliedLogic/Main.lean) prints a proof term from each scenario
+- Build and run from this directory:
+  ```bash
+  cd AppliedLogic
+  lake build
+  ./run_lake.sh Main.lean
+  ```
+- Results
+  <details open="">
+    <summary>Output</summary>
+
+  ```text
+  ================================
+  Applied Logic: Proof Summaries
+  ================================
+
+  === Syllogisms ===
+  theorem Syllogisms.socratesIsMortal : Syllogisms.Mortal Syllogisms.Person.socrates :=
+  Syllogisms.universalMortalityRule Syllogisms.socratesHumanPremise
+
+  === Detective Deduction ===
+  theorem DetectiveDeduction.identifySuspect : ∀ {s : DetectiveDeduction.Suspect},
+    DetectiveDeduction.AtScene s → DetectiveDeduction.HasMotive s → DetectiveDeduction.Culprit s :=
+  fun {s} scene motive => DetectiveDeduction.sceneAndMotiveRule scene motive
+
+  === Ethics Consistency ===
+  theorem EthicsConsistency.boundaryConflict : EthicsConsistency.WhistleblowerProtected →
+    EthicsConsistency.ConfidentialityApplies → False :=
+  fun whistleblower confidential =>
+    have permitted := EthicsConsistency.protectionPermissionRule whistleblower;
+    have forbidden := EthicsConsistency.confidentialityProhibitionRule confidential;
+    EthicsConsistency.forbiddenExcludesPermission forbidden permitted
+
+  === Social Assumptions ===
+  theorem SocialAssumptions.outcomeWithExplicitMechanism : SocialAssumptions.Incentive →
+    SocialAssumptions.ImprovedOutcome :=
+  fun incentive =>
+    have adopted := SocialAssumptions.incentivePromotesAdoption incentive;
+    have implemented := SocialAssumptions.incentiveSuppliesImplementation incentive;
+    have outcome := SocialAssumptions.adoptionAndImplementationImproveOutcome adopted implemented;
+    outcome
+
+  Lean logic practice modules compiled successfully.
+  ```
+  </details>
 
 
 
