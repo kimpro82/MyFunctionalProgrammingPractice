@@ -62,13 +62,13 @@ theorem exists_binary_expansion (n : Nat) :
     ∃ exponents, valueOfExponents exponents = n := by
   exact ⟨BinaryExistence.exponents n, exponents_value n⟩
 
-example : valueOfExponents (exponents 0) = 0 := by aesop
-example : valueOfExponents (exponents 1) = 1 := by aesop
-example : valueOfExponents (exponents 2) = 2 := by aesop
-example : valueOfExponents (exponents 3) = 3 := by aesop
-example : valueOfExponents (exponents 6) = 6 := by aesop
+theorem concrete_binary_0 : valueOfExponents (exponents 0) = 0 := by aesop
+theorem concrete_binary_1 : valueOfExponents (exponents 1) = 1 := by aesop
+theorem concrete_binary_2 : valueOfExponents (exponents 2) = 2 := by aesop
+theorem concrete_binary_3 : valueOfExponents (exponents 3) = 3 := by aesop
+theorem concrete_binary_6 : valueOfExponents (exponents 6) = 6 := by aesop
 -- set_option trace.aesop true in
 -- set_option trace.aesop.stats true in
-example : valueOfExponents (exponents 7) = 7 := by aesop
+theorem concrete_binary_7 : valueOfExponents (exponents 7) = 7 := by aesop
 
 end BinaryExistence
