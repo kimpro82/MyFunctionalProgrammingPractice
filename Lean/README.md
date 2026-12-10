@@ -61,11 +61,6 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   cd ProofSearch
   ./run_lake.sh Main.lean
   ```
-- Run the axiom audit separately:
-  ```bash
-  cd ProofSearch
-  lake env lean AxiomAudit.lean
-  ```
 - Results
   <details open="">
     <summary>Output</summary>
