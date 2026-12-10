@@ -3,10 +3,10 @@ import BinaryUniqueness
 import SearchTuning
 
 /-!
-# Proof Search Results
+# Proof Search Results / Date : 2026.12.10
 
-These `#print` commands display the declarations Lean has compiled and
-type-checked, including their proof terms.
+Print one representative, type-checked theorem from each topic. Blank output
+commands separate the generated proof terms for readability.
 -/
 
 #eval IO.println "==================================================="

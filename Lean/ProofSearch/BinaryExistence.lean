@@ -2,10 +2,11 @@ import Aesop
 import Batteries
 
 /-!
-# Binary existence and concrete proof search
+# Binary Existence / Date : 2026.12.10
 
-An exponent list denotes the sum of the corresponding powers of two.  The
-canonical representation is defined recursively by the parity of the number.
+An exponent list denotes the sum of its corresponding powers of two. The
+canonical expansion is built from the number's parity and quotient by two.
+The examples use Aesop to apply the general value theorem to concrete inputs.
 -/
 
 namespace BinaryExistence
@@ -26,7 +27,10 @@ theorem valueOfExponents_map_succ (xs : List Nat) :
       simp [Nat.pow_succ]
       omega
 
-/-- The binary expansion, stored least-significant exponent first. -/
+/--
+Build the binary expansion least-significant exponent first. Odd inputs add
+exponent zero; both branches recurse on the quotient by two.
+-/
 def exponents : Nat → List Nat
   | 0 => []
   | n + 1 =>
@@ -41,6 +45,7 @@ theorem exponents_value : ∀ n, valueOfExponents (exponents n) = n
   | n + 1 => by
       simp only [exponents]
       split
+      -- For odd inputs, include the units bit and use the division identity.
       · simp only [valueOfExponents]
         rw [valueOfExponents_map_succ, exponents_value ((n + 1) / 2)]
         simp only [Nat.pow_zero]
@@ -58,17 +63,17 @@ decreasing_by
 
 attribute [aesop safe] exponents_value
 
+/-- Every natural number has an exponent list whose powers sum to that number. -/
 theorem exists_binary_expansion (n : Nat) :
     ∃ exponents, valueOfExponents exponents = n := by
   exact ⟨BinaryExistence.exponents n, exponents_value n⟩
 
+-- Concrete goals demonstrate that Aesop can apply the general value theorem.
 theorem concrete_binary_0 : valueOfExponents (exponents 0) = 0 := by aesop
 theorem concrete_binary_1 : valueOfExponents (exponents 1) = 1 := by aesop
 theorem concrete_binary_2 : valueOfExponents (exponents 2) = 2 := by aesop
 theorem concrete_binary_3 : valueOfExponents (exponents 3) = 3 := by aesop
 theorem concrete_binary_6 : valueOfExponents (exponents 6) = 6 := by aesop
--- set_option trace.aesop true in
--- set_option trace.aesop.stats true in
 theorem concrete_binary_7 : valueOfExponents (exponents 7) = 7 := by aesop
 
 end BinaryExistence

@@ -1,9 +1,10 @@
 import BinaryUniqueness
 
 /-!
-# Axiom audit
+# Axiom Audit / Date : 2026.12.10
 
-Run this file separately to inspect the axioms used by the main theorems.
+Run `lake env lean AxiomAudit.lean` after building the project to inspect the
+axioms used by the main theorems without adding audit output to normal builds.
 -/
 
 #print axioms BinaryExistence.exists_binary_expansion
