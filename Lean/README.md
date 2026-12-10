@@ -18,7 +18,7 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   ./install_elan.sh
   ```
   This requires `curl` and an internet connection.
-- Choose how to process a Lean file:
+- Choose how to process a Lean file in a vanilla Lean environment without Batteries:
   - To run it as a program, use:
     ```bash
     ./run.sh <LeanFile.lean>
