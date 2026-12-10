@@ -43,9 +43,14 @@ theorem exponents_value : ∀ n, valueOfExponents (exponents n) = n
       split
       · simp only [valueOfExponents]
         rw [valueOfExponents_map_succ, exponents_value ((n + 1) / 2)]
-      simp only [Nat.pow_zero]
+        simp only [Nat.pow_zero]
+        have hdiv := Nat.mod_add_div (n + 1) 2
+        rw [‹(n + 1) % 2 = 1›] at hdiv
         omega
       · rw [valueOfExponents_map_succ, exponents_value ((n + 1) / 2)]
+        have hdiv := Nat.mod_add_div (n + 1) 2
+        have hmod : (n + 1) % 2 = 0 := by omega
+        rw [hmod] at hdiv
         omega
 termination_by n => n
 decreasing_by
