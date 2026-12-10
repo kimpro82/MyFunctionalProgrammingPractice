@@ -67,8 +67,8 @@ example : valueOfExponents (exponents 1) = 1 := by aesop
 example : valueOfExponents (exponents 2) = 2 := by aesop
 example : valueOfExponents (exponents 3) = 3 := by aesop
 example : valueOfExponents (exponents 6) = 6 := by aesop
-set_option trace.aesop true in
-set_option trace.aesop.stats true in
+-- set_option trace.aesop true in
+-- set_option trace.aesop.stats true in
 example : valueOfExponents (exponents 7) = 7 := by aesop
 
 end BinaryExistence
