@@ -1,6 +1,6 @@
-name = "leanProofSearchPractice"
+name = "leanBinaryExpansionPractice"
 version = "0.1.0"
-defaultTargets = ["leanProofSearchPractice"]
+defaultTargets = ["leanBinaryExpansionPractice"]
 
 [[require]]
 name = "batteries"
@@ -13,10 +13,10 @@ scope = "leanprover-community"
 rev = "v4.36.0"
 
 [[lean_lib]]
-name = "LeanProofSearch"
+name = "LeanBinaryExpansion"
 srcDir = "."
 roots = ["BinaryExistence", "BinaryUniqueness", "Main"]
 
 [[lean_exe]]
-name = "leanProofSearchPractice"
+name = "leanBinaryExpansionPractice"
 root = "Main"

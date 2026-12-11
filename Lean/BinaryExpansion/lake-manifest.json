@@ -21,6 +21,6 @@
    "inputRev": "v4.36.0",
    "inherited": false,
    "configFile": "lakefile.toml"}],
- "name": "leanProofSearchPractice",
+ "name": "leanBinaryExpansionPractice",
  "lakeDir": ".lake",
  "fixedToolchain": false}

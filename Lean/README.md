@@ -37,9 +37,9 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
     ./run_lake.sh Main.lean
     ```
     `run_lake.sh` runs the selected file with `lake env lean --run`; `Main.lean` defines `main`.
-  - For `ProofSearch`:
+  - For `BinaryExpansion`:
     ```bash
-    cd ../ProofSearch
+    cd ../BinaryExpansion
     ./run_lake.sh --run Main.lean
     ```
     Omit `--run` to build the binary-expansion proof modules without printing the Main summary.
@@ -61,13 +61,13 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
 - Prove existence and canonical uniqueness of binary expansions with Lean 4, using Aesop for concrete examples and Batteries, without Mathlib.
 - Each Lean module has a dated docstring and comments describing its definitions and proof strategy.
 - Model binary expansions as exponent lists stored least-significant exponent first:
-  - [BinaryExistence.lean](./ProofSearch/BinaryExistence.lean): recursively construct an expansion using parity and division by two, prove its value, and check concrete examples with Aesop
-  - [BinaryUniqueness.lean](./ProofSearch/BinaryUniqueness.lean): establish equality for lists assumed to be the canonical output of the expansion function; this is not uniqueness for arbitrary equal-valued exponent lists
-  - [AxiomAudit.lean](./ProofSearch/AxiomAudit.lean): inspect the axioms used by selected theorems
-- [Main.lean](./ProofSearch/Main.lean) prints representative checked theorems and proof terms.
+  - [BinaryExistence.lean](./BinaryExpansion/BinaryExistence.lean): recursively construct an expansion using parity and division by two, prove its value, and check concrete examples with Aesop
+  - [BinaryUniqueness.lean](./BinaryExpansion/BinaryUniqueness.lean): establish equality for lists assumed to be the canonical output of the expansion function; this is not uniqueness for arbitrary equal-valued exponent lists
+  - [AxiomAudit.lean](./BinaryExpansion/AxiomAudit.lean): inspect the axioms used by selected theorems
+- [Main.lean](./BinaryExpansion/Main.lean) prints representative checked theorems and proof terms.
 - Build and run from this directory:
   ```bash
-  cd ProofSearch
+  cd BinaryExpansion
   ./run_lake.sh --run Main.lean
   ```
 - Check the axiom dependencies separately:
