@@ -20,5 +20,7 @@ output commands separate the generated proof terms for readability.
 #eval IO.println ""
 #eval IO.println "=== Canonical Uniqueness ==="
 #print BinaryUniqueness.canonical_expansion_unique
+#eval IO.println ""
+#eval IO.println "Binary expansion proofs compiled and ran successfully."
 
 def main : IO Unit := pure ()

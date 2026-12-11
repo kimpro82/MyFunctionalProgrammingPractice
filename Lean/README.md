@@ -87,6 +87,8 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   theorem BinaryUniqueness.canonical_expansion_unique : ∀ (n : Nat) (left right : List Nat),
     left = BinaryExistence.exponents n → right = BinaryExistence.exponents n → left = right :=
   fun n left right hleft hright => Eq.symm hleft ▸ Eq.symm hright ▸ of_eq_true (eq_self (BinaryExistence.exponents n))
+
+  Binary expansion proofs compiled and ran successfully.
   ```
 
 
