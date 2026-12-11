@@ -22,15 +22,16 @@ for arg in "$@"; do
 done
 file="${file:-Main.lean}"
 
-if [[ "$trace" == true || "$stats" == true ]]; then
-  lean_options=()
-  if [[ "$trace" == true ]]; then
-    lean_options+=(-D trace.aesop=true)
-  fi
-  if [[ "$stats" == true ]]; then
-    lean_options+=(-D trace.aesop.stats=true)
-  fi
-  lake env lean "${lean_options[@]}" --run TraceSearch.lean |
+if [[ "$trace" == true ]]; then
+  printf '%s\n' "=== Aesop Detailed Search Trace ==="
+  lake env lean -D trace.aesop=true --run TraceSearch.lean |
+    sed -E 's/^info: [^:]+:[0-9]+:[0-9]+: //'
+  printf '\n'
+fi
+
+if [[ "$stats" == true ]]; then
+  printf '%s\n' "=== Aesop Search Statistics ==="
+  lake env lean -D trace.aesop.stats=true --run TraceSearch.lean |
     sed -E 's/^info: [^:]+:[0-9]+:[0-9]+: //'
   printf '\n'
 fi
