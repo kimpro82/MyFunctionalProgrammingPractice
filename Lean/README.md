@@ -30,17 +30,21 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
     ```
     A `main` function is not required. Lean reports any errors, and the script prints a success message after the file type-checks.
 - Build and run an isolated Aesop/Batteries Lake project from its subdirectory:
-  ```bash
-  cd AppliedLogic
-  lake build
-  ./run_lake.sh Main.lean
-  ```
-  In `AppliedLogic`, `run_lake.sh` runs the selected file with `lake env lean --run`; `Main.lean` defines `main`. The `ProofSearch` runner uses an explicit `--run` option:
-  ```bash
-  cd ../ProofSearch
-  ./run_lake.sh --run Main.lean
-  ```
-  Omit `--run` to show only requested diagnostics, for example `./run_lake.sh --trace` or `./run_lake.sh --stats`. Both projects use Lean 4.36.0, Batteries, and Aesop without depending on Mathlib. To type-check a Lean file without running `main`, use `lake env lean <LeanFile.lean>` from the relevant project directory.
+  - For `AppliedLogic`:
+    ```bash
+    cd AppliedLogic
+    lake build
+    ./run_lake.sh Main.lean
+    ```
+    `run_lake.sh` runs the selected file with `lake env lean --run`; `Main.lean` defines `main`.
+  - For `ProofSearch`:
+    ```bash
+    cd ../ProofSearch
+    ./run_lake.sh --run Main.lean
+    ```
+    Omit `--run` to show only requested diagnostics, for example `./run_lake.sh --trace` or `./run_lake.sh --stats`.
+  - Both projects use Lean 4.36.0, Batteries, and Aesop without depending on Mathlib.
+  - To type-check a Lean file without running `main`, use `lake env lean <LeanFile.lean>` from the relevant project directory.
 
 
 ### \<List>
