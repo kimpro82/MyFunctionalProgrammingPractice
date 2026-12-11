@@ -2,7 +2,7 @@
 # Build the project, then run either a file or the dedicated Aesop trace example.
 set -euo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
-lake --quiet build
+lake --quiet build BinaryExistence BinaryUniqueness SearchTuning
 
 trace=false
 stats=false
@@ -27,12 +27,9 @@ while (($#)); do
       shift 2
       ;;
     *)
-      if [[ -n "$file" ]]; then
-        echo "Usage: $0 [--trace] [--stats] [--run LeanFile.lean]" >&2
-        exit 2
-      fi
-      file="$1"
-      shift
+      echo "Error: select a Lean file with --run <LeanFile.lean>." >&2
+      echo "Usage: $0 [--trace] [--stats] [--run LeanFile.lean]" >&2
+      exit 2
       ;;
   esac
 done
