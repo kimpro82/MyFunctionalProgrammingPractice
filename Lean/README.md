@@ -59,13 +59,13 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
 - Build and run from this directory:
   ```bash
   cd ProofSearch
-  ./run_lake.sh Main.lean
+  ./run_lake.sh --run Main.lean
   ```
 - To control Aesop search diagnostics for a fresh goal:
   ```bash
-  ./run_lake.sh --trace        # Detailed search trace
-  ./run_lake.sh --stats        # Search statistics only
-  ./run_lake.sh --trace --stats # Both
+  ./run_lake.sh --trace --run Main.lean         # Detailed search trace, then Main
+  ./run_lake.sh --stats --run Main.lean         # Search statistics, then Main
+  ./run_lake.sh --trace --stats --run Main.lean # Both, then Main
   ```
   These options run [TraceSearch.lean](./ProofSearch/TraceSearch.lean), which
   asks Aesop to prove a goal using the registered safe constructor rule. An

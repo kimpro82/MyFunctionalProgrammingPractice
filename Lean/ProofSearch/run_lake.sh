@@ -7,16 +7,32 @@ lake --quiet build
 trace=false
 stats=false
 file=""
-for arg in "$@"; do
-  case "$arg" in
-    --trace) trace=true ;;
-    --stats) stats=true ;;
-    *)
-      if [[ -n "$file" ]]; then
-        echo "Usage: $0 [--trace] [LeanFile.lean]" >&2
+while (($#)); do
+  case "$1" in
+    --trace)
+      trace=true
+      shift
+      ;;
+    --stats)
+      stats=true
+      shift
+      ;;
+    --run)
+      if (($# < 2)) || [[ "$2" == --* ]]; then
+        echo "Error: --run requires a Lean filename." >&2
+        echo "Usage: $0 [--trace] [--stats] [--run LeanFile.lean]" >&2
         exit 2
       fi
-      file="$arg"
+      file="$2"
+      shift 2
+      ;;
+    *)
+      if [[ -n "$file" ]]; then
+        echo "Usage: $0 [--trace] [--stats] [--run LeanFile.lean]" >&2
+        exit 2
+      fi
+      file="$1"
+      shift
       ;;
   esac
 done
