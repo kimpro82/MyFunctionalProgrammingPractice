@@ -14,5 +14,7 @@ theorem traced_safe_constructor : SearchTuning.HasProperty 0 := by
 
 end TraceSearch
 
+#eval IO.println ""
+
 def main : IO Unit :=
   IO.println "Aesop trace example completed."
