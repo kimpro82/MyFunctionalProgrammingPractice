@@ -69,9 +69,6 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   lake env lean AxiomAudit.lean
   ```
 - Main output
-  <details open="">
-    <summary><code>./run_lake.sh Main.lean</code></summary>
-
   ```text
   ============================
   Lean Binary Expansion Proofs
@@ -91,7 +88,6 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
     left = BinaryExistence.exponents n → right = BinaryExistence.exponents n → left = right :=
   fun n left right hleft hright => Eq.symm hleft ▸ Eq.symm hright ▸ of_eq_true (eq_self (BinaryExistence.exponents n))
   ```
-  </details>
 
 
 ## [Applied Logic (2026.12.09)](#list)
