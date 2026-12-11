@@ -42,53 +42,49 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
     cd ../ProofSearch
     ./run_lake.sh --run Main.lean
     ```
-    Omit `--run` to show only requested diagnostics, for example `./run_lake.sh --trace` or `./run_lake.sh --stats`.
+    Omit `--run` to build the binary-expansion proof modules without printing the Main summary.
   - Both projects use Lean 4.36.0, Batteries, and Aesop without depending on Mathlib.
   - To type-check a Lean file without running `main`, use `lake env lean <LeanFile.lean>` from the relevant project directory.
 
 
 ### \<List>
 
-- [Proof Search (2026.12.10)](#proof-search-20261210)
+- [Binary Expansion (2026.12.10)](#binary-expansion-20261210)
 - [Applied Logic (2026.12.09)](#applied-logic-20261209)
 - [Basic Proofs (2026.11.29)](#basic-proofs-20261129)
 - [Fibonacci Sequence (2026.11.23)](#fibonacci-sequence-20261123)
 
 
 
-## [Proof Search (2026.12.10)](#list)
+## [Binary Expansion (2026.12.10)](#list)
 
-- Practice Aesop proof search and Lean theorem inspection with a lightweight Lake project using Batteries and Aesop, without Mathlib.
+- Prove existence and canonical uniqueness of binary expansions with Lean 4, using Aesop for concrete examples and Batteries, without Mathlib.
 - Each Lean module has a dated docstring and comments describing its definitions and proof strategy.
 - Model binary expansions as exponent lists stored least-significant exponent first:
   - [BinaryExistence.lean](./ProofSearch/BinaryExistence.lean): recursively construct an expansion using parity and division by two, prove its value, and check concrete examples with Aesop
   - [BinaryUniqueness.lean](./ProofSearch/BinaryUniqueness.lean): establish equality for lists assumed to be the canonical output of the expansion function; this is not uniqueness for arbitrary equal-valued exponent lists
-  - [SearchTuning.lean](./ProofSearch/SearchTuning.lean): register a deterministic constructor as an Aesop safe rule and solve example goals
   - [AxiomAudit.lean](./ProofSearch/AxiomAudit.lean): inspect the axioms used by selected theorems
-- [Main.lean](./ProofSearch/Main.lean) prints a representative checked theorem and proof term from each topic.
+- [Main.lean](./ProofSearch/Main.lean) prints representative checked theorems and proof terms.
 - Build and run from this directory:
   ```bash
   cd ProofSearch
   ./run_lake.sh --run Main.lean
   ```
-- To control Aesop search diagnostics for a fresh goal:
+- Check the axiom dependencies separately:
   ```bash
-  ./run_lake.sh --trace
-  ./run_lake.sh --stats
+  lake build
+  lake env lean AxiomAudit.lean
   ```
-  These options run [TraceSearch.lean](./ProofSearch/TraceSearch.lean), which
-  asks Aesop to prove a goal using the registered safe constructor rule. They
-  print diagnostics only; `Main.lean` runs only when selected with `--run`.
 - Main output
   <details open="">
     <summary><code>./run_lake.sh --run Main.lean</code></summary>
 
   ```text
-  ===================================================
-  Lean Proof Search Practice: Binary Expansion Proofs
-  ===================================================
+  ============================
+  Lean Binary Expansion Proofs
+  ============================
 
-  === Binary Existence ===
+  === Existence ===
   theorem BinaryExistence.exists_binary_expansion : ∀ (n : Nat),
     ∃ exponents, BinaryExistence.valueOfExponents exponents = n :=
   fun n => Exists.intro (BinaryExistence.exponents n) (BinaryExistence.exponents_value n)
@@ -101,124 +97,10 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   theorem BinaryUniqueness.canonical_expansion_unique : ∀ (n : Nat) (left right : List Nat),
     left = BinaryExistence.exponents n → right = BinaryExistence.exponents n → left = right :=
   fun n left right hleft hright => Eq.symm hleft ▸ Eq.symm hright ▸ of_eq_true (eq_self (BinaryExistence.exponents n))
-
-  === Aesop Rule Search ===
-  theorem SearchTuning.hasPropertyZero : SearchTuning.HasProperty 0 :=
-  SearchTuning.HasProperty.base
   ```
   </details>
-- Aesop trace output
-  <details>
-    <summary><code>./run_lake.sh --trace</code></summary>
 
-  ```text
-  === Aesop Detailed Search Trace ===
-  [aesop] ✅️ ✅️ (G0) [100.0000%] ⋯ ⊢ SearchTuning.HasProperty 0
-  [aesop] Initial goal:
-        ⊢ SearchTuning.HasProperty 0
-  [aesop] ❌️ ✅️ Normalisation
-  [aesop] Goal after normalisation:
-        ⊢ SearchTuning.HasProperty 0
-  [aesop] ✅️ ✅️ Safe rules
-    [aesop] ✅️ ✅️ safe|tactic|global|Aesop.BuiltinRule.preprocess
-  [aesop] ✅️ 🆕 ❓️ R0 [100.0000%] safe|tactic|global|Aesop.BuiltinRule.preprocess
-    [aesop] ✅️ Metadata
-      [aesop] ID: 0
-      [aesop] Rule: [0/safe] safe|tactic|global|Aesop.BuiltinRule.preprocess
-      [aesop] Success probability: 100.0000%
-      [aesop] Parent goal: 0
-      [aesop] Child goals: [1]
-      [aesop] State: unknown
-      [aesop] Irrelevant: false
-      [aesop] Introduced metavariables: []
-      [aesop] Assigned   metavariables: []
-  [aesop] ✅️ 🆕 ❓️ G1 [100.0000%] ⋯ ⊢ SearchTuning.HasProperty 0
-    [aesop] ⊢ SearchTuning.HasProperty 0
-    [aesop] ✅️ Metadata
-      [aesop] ID: 1
-      [aesop] ✅️ Pre-normalisation goal (_uniq.14.2):
-        [aesop] ⊢ SearchTuning.HasProperty 0
-      [aesop] Post-normalisation goal: <goal not normalised>
-      [aesop] Metavariables: []
-      [aesop] Parent rapp:  some (0)
-      [aesop] Child rapps:  []
-      [aesop] Origin: subgoal
-      [aesop] Depth: 1
-      [aesop] State: ❓️ unknown
-      [aesop] Forward rule matches: 0
-      [aesop] Irrelevant: no
-      [aesop] Forced unprovable: no
-      [aesop] Added in iteration: 1
-      [aesop] Last expanded in iteration: never
-      [aesop] ✅️ Forward state
-        [aesop]
-      [aesop] Unsafe rule queue: <not selected>
-      [aesop] Failed rules: <none>
-  [aesop] ✅️ 🏁 (G1) [100.0000%] ⋯ ⊢ SearchTuning.HasProperty 0
-    [aesop] Initial goal:
-          ⊢ SearchTuning.HasProperty 0
-    [aesop] ❌️ ✅️ Normalisation
-      [aesop] ❌️ ❌️ norm|tactic|global|Aesop.BuiltinRules.intros
-        [aesop] nothing to introduce
-      [aesop] ❌️ ❌️ <norm unfold>
-        [aesop] nothing to unfold
-      [aesop] ❌️ ❌️ <norm simp>
-        [aesop] norm simp left the goal unchanged
-    [aesop] Goal after normalisation:
-          ⊢ SearchTuning.HasProperty 0
-    [aesop] ✅️ 🏁 Safe rules
-      [aesop] ✅️ ❌️ safe|tactic|global|Aesop.BuiltinRules.assumption
-        [aesop] Tactic `Aesop.BuiltinRules.assumption` failed: no matching assumption found
 
-            ⊢ SearchTuning.HasProperty 0
-      [aesop] ✅️ ❌️ safe|tactic|global|Aesop.BuiltinRules.rfl
-        [aesop] Tactic `rfl` failed: Expected the goal to be a binary relation
-
-            Hint: Reflexivity tactics can only be used on goals of the form `x ~ x` or `R x x`
-
-            ⊢ SearchTuning.HasProperty 0
-      [aesop] ✅️ 🏁 safe|apply|global|SearchTuning.HasProperty.base
-  [aesop] ✅️ 🆕 🏁 R1 [100.0000%] safe|apply|global|SearchTuning.HasProperty.base
-    [aesop] ✅️ Metadata
-      [aesop] ID: 1
-      [aesop] Rule: [1/safe] safe|apply|global|SearchTuning.HasProperty.base
-      [aesop] Success probability: 100.0000%
-      [aesop] Parent goal: 1
-      [aesop] Child goals: []
-      [aesop] State: proven
-      [aesop] Irrelevant: true
-      [aesop] Introduced metavariables: []
-      [aesop] Assigned   metavariables: []
-
-  Aesop trace example completed.
-  ```
-  </details>
-- Aesop statistics output
-  <details open="">
-    <summary><code>./run_lake.sh --stats</code></summary>
-
-  ```text
-  === Aesop Search Statistics ===
-  [aesop.stats] Total: 19.8ms
-  [aesop.stats] Configuration parsing: 0.0ms
-  [aesop.stats] Rule set construction: 2.3ms
-  [aesop.stats] Script generation: 0.0ms
-  [aesop.stats] Script generated: no
-  [aesop.stats] ✅️ Search: 17.1ms
-    [aesop.stats] Rule selection: 1.4ms
-    [aesop.stats] Forward state updates: 0.8ms
-    [aesop.stats] ✅️ Rule applications: 5.2ms [total / successful / failed]
-      [aesop.stats] [1 2.7ms / 1 2.7ms / 0 0.0ms] safe|tactic|global|Aesop.BuiltinRule.preprocess
-      [aesop.stats] [1 0.6ms / 0 0.0ms / 1 0.6ms] safe|tactic|global|Aesop.BuiltinRules.rfl
-      [aesop.stats] [1 0.4ms / 1 0.4ms / 0 0.0ms] <norm unfold>
-      [aesop.stats] [1 0.4ms / 1 0.4ms / 0 0.0ms] safe|apply|global|SearchTuning.HasProperty.base
-      [aesop.stats] [1 0.3ms / 0 0.0ms / 1 0.3ms] safe|tactic|global|Aesop.BuiltinRules.assumption
-      [aesop.stats] [1 0.2ms / 0 0.0ms / 1 0.2ms] norm|tactic|global|Aesop.BuiltinRules.intros
-      [aesop.stats] [1 0.2ms / 1 0.2ms / 0 0.0ms] <norm simp>
-
-  Aesop trace example completed.
-  ```
-  </details>
 ## [Applied Logic (2026.12.09)](#list)
 
 - Practice automated proof search with Aesop and standard utilities from Batteries, without Mathlib

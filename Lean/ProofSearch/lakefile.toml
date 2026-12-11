@@ -15,7 +15,7 @@ rev = "v4.36.0"
 [[lean_lib]]
 name = "LeanProofSearch"
 srcDir = "."
-roots = ["BinaryExistence", "BinaryUniqueness", "SearchTuning", "Main"]
+roots = ["BinaryExistence", "BinaryUniqueness", "Main"]
 
 [[lean_exe]]
 name = "leanProofSearchPractice"
