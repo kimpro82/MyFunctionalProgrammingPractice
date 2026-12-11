@@ -36,8 +36,6 @@ while (($#)); do
       ;;
   esac
 done
-file="${file:-Main.lean}"
-
 if [[ "$trace" == true ]]; then
   printf '%s\n' "=== Aesop Detailed Search Trace ==="
   lake env lean -D trace.aesop=true --run TraceSearch.lean |
@@ -52,5 +50,7 @@ if [[ "$stats" == true ]]; then
   printf '\n'
 fi
 
-lake env lean --run "$file" |
-  sed -E 's/^info: [^:]+:[0-9]+:[0-9]+: //'
+if [[ -n "$file" ]]; then
+  lake env lean --run "$file" |
+    sed -E 's/^info: [^:]+:[0-9]+:[0-9]+: //'
+fi
