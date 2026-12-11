@@ -98,7 +98,7 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   ```
   </details>
 - Aesop trace output
-  <details open="">
+  <details>
     <summary><code>./run_lake.sh --trace</code></summary>
 
   ```text
