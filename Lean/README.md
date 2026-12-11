@@ -70,7 +70,7 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   asks Aesop to prove a goal using the registered safe constructor rule. They
   print diagnostics only; `Main.lean` runs only when selected with `--run`.
 - Main output
-  <details>
+  <details open="">
     <summary><code>./run_lake.sh --run Main.lean</code></summary>
 
   ```text
@@ -98,31 +98,114 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   ```
   </details>
 - Aesop trace output
-  <details>
+  <details open="">
     <summary><code>./run_lake.sh --trace</code></summary>
 
   ```text
   === Aesop Detailed Search Trace ===
+  [aesop] ✅️ ✅️ (G0) [100.0000%] ⋯ ⊢ SearchTuning.HasProperty 0
   [aesop] Initial goal:
         ⊢ SearchTuning.HasProperty 0
-  ...
-  [aesop] ✅️ 🏁 safe|apply|global|SearchTuning.HasProperty.base
-  [aesop] Rule: [1/safe] safe|apply|global|SearchTuning.HasProperty.base
-  [aesop] Child goals: []
-  [aesop] State: proven
+  [aesop] ❌️ ✅️ Normalisation
+  [aesop] Goal after normalisation:
+        ⊢ SearchTuning.HasProperty 0
+  [aesop] ✅️ ✅️ Safe rules
+    [aesop] ✅️ ✅️ safe|tactic|global|Aesop.BuiltinRule.preprocess
+  [aesop] ✅️ 🆕 ❓️ R0 [100.0000%] safe|tactic|global|Aesop.BuiltinRule.preprocess
+    [aesop] ✅️ Metadata
+      [aesop] ID: 0
+      [aesop] Rule: [0/safe] safe|tactic|global|Aesop.BuiltinRule.preprocess
+      [aesop] Success probability: 100.0000%
+      [aesop] Parent goal: 0
+      [aesop] Child goals: [1]
+      [aesop] State: unknown
+      [aesop] Irrelevant: false
+      [aesop] Introduced metavariables: []
+      [aesop] Assigned   metavariables: []
+  [aesop] ✅️ 🆕 ❓️ G1 [100.0000%] ⋯ ⊢ SearchTuning.HasProperty 0
+    [aesop] ⊢ SearchTuning.HasProperty 0
+    [aesop] ✅️ Metadata
+      [aesop] ID: 1
+      [aesop] ✅️ Pre-normalisation goal (_uniq.14.2):
+        [aesop] ⊢ SearchTuning.HasProperty 0
+      [aesop] Post-normalisation goal: <goal not normalised>
+      [aesop] Metavariables: []
+      [aesop] Parent rapp:  some (0)
+      [aesop] Child rapps:  []
+      [aesop] Origin: subgoal
+      [aesop] Depth: 1
+      [aesop] State: ❓️ unknown
+      [aesop] Forward rule matches: 0
+      [aesop] Irrelevant: no
+      [aesop] Forced unprovable: no
+      [aesop] Added in iteration: 1
+      [aesop] Last expanded in iteration: never
+      [aesop] ✅️ Forward state
+        [aesop]
+      [aesop] Unsafe rule queue: <not selected>
+      [aesop] Failed rules: <none>
+  [aesop] ✅️ 🏁 (G1) [100.0000%] ⋯ ⊢ SearchTuning.HasProperty 0
+    [aesop] Initial goal:
+          ⊢ SearchTuning.HasProperty 0
+    [aesop] ❌️ ✅️ Normalisation
+      [aesop] ❌️ ❌️ norm|tactic|global|Aesop.BuiltinRules.intros
+        [aesop] nothing to introduce
+      [aesop] ❌️ ❌️ <norm unfold>
+        [aesop] nothing to unfold
+      [aesop] ❌️ ❌️ <norm simp>
+        [aesop] norm simp left the goal unchanged
+    [aesop] Goal after normalisation:
+          ⊢ SearchTuning.HasProperty 0
+    [aesop] ✅️ 🏁 Safe rules
+      [aesop] ✅️ ❌️ safe|tactic|global|Aesop.BuiltinRules.assumption
+        [aesop] Tactic `Aesop.BuiltinRules.assumption` failed: no matching assumption found
+
+            ⊢ SearchTuning.HasProperty 0
+      [aesop] ✅️ ❌️ safe|tactic|global|Aesop.BuiltinRules.rfl
+        [aesop] Tactic `rfl` failed: Expected the goal to be a binary relation
+
+            Hint: Reflexivity tactics can only be used on goals of the form `x ~ x` or `R x x`
+
+            ⊢ SearchTuning.HasProperty 0
+      [aesop] ✅️ 🏁 safe|apply|global|SearchTuning.HasProperty.base
+  [aesop] ✅️ 🆕 🏁 R1 [100.0000%] safe|apply|global|SearchTuning.HasProperty.base
+    [aesop] ✅️ Metadata
+      [aesop] ID: 1
+      [aesop] Rule: [1/safe] safe|apply|global|SearchTuning.HasProperty.base
+      [aesop] Success probability: 100.0000%
+      [aesop] Parent goal: 1
+      [aesop] Child goals: []
+      [aesop] State: proven
+      [aesop] Irrelevant: true
+      [aesop] Introduced metavariables: []
+      [aesop] Assigned   metavariables: []
+
   Aesop trace example completed.
   ```
   </details>
 - Aesop statistics output
-  <details>
+  <details open="">
     <summary><code>./run_lake.sh --stats</code></summary>
 
   ```text
   === Aesop Search Statistics ===
-  [aesop.stats] Total: (varies by run)
-  [aesop.stats] ✅️ Search: (varies by run)
-  [aesop.stats] ✅️ Rule applications: (counts and timings)
-  ...
+  [aesop.stats] Total: 19.8ms
+  [aesop.stats] Configuration parsing: 0.0ms
+  [aesop.stats] Rule set construction: 2.3ms
+  [aesop.stats] Script generation: 0.0ms
+  [aesop.stats] Script generated: no
+  [aesop.stats] ✅️ Search: 17.1ms
+    [aesop.stats] Rule selection: 1.4ms
+    [aesop.stats] Forward state updates: 0.8ms
+    [aesop.stats] ✅️ Rule applications: 5.2ms [total / successful / failed]
+      [aesop.stats] [1 2.7ms / 1 2.7ms / 0 0.0ms] safe|tactic|global|Aesop.BuiltinRule.preprocess
+      [aesop.stats] [1 0.6ms / 0 0.0ms / 1 0.6ms] safe|tactic|global|Aesop.BuiltinRules.rfl
+      [aesop.stats] [1 0.4ms / 1 0.4ms / 0 0.0ms] <norm unfold>
+      [aesop.stats] [1 0.4ms / 1 0.4ms / 0 0.0ms] safe|apply|global|SearchTuning.HasProperty.base
+      [aesop.stats] [1 0.3ms / 0 0.0ms / 1 0.3ms] safe|tactic|global|Aesop.BuiltinRules.assumption
+      [aesop.stats] [1 0.2ms / 0 0.0ms / 1 0.2ms] norm|tactic|global|Aesop.BuiltinRules.intros
+      [aesop.stats] [1 0.2ms / 1 0.2ms / 0 0.0ms] <norm simp>
+
   Aesop trace example completed.
   ```
   </details>
