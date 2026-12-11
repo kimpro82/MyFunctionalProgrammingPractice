@@ -5,10 +5,12 @@ export PATH="$HOME/.elan/bin:$PATH"
 lake --quiet build
 
 trace=false
+stats=false
 file=""
 for arg in "$@"; do
   case "$arg" in
     --trace) trace=true ;;
+    --stats) stats=true ;;
     *)
       if [[ -n "$file" ]]; then
         echo "Usage: $0 [--trace] [LeanFile.lean]" >&2
@@ -20,8 +22,15 @@ for arg in "$@"; do
 done
 file="${file:-Main.lean}"
 
-if [[ "$trace" == true ]]; then
-  lake env lean -D trace.aesop=true -D trace.aesop.stats=true --run TraceSearch.lean |
+if [[ "$trace" == true || "$stats" == true ]]; then
+  lean_options=()
+  if [[ "$trace" == true ]]; then
+    lean_options+=(-D trace.aesop=true)
+  fi
+  if [[ "$stats" == true ]]; then
+    lean_options+=(-D trace.aesop.stats=true)
+  fi
+  lake env lean "${lean_options[@]}" --run TraceSearch.lean |
     sed -E 's/^info: [^:]+:[0-9]+:[0-9]+: //'
   printf '\n'
 fi

@@ -61,12 +61,15 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   cd ProofSearch
   ./run_lake.sh Main.lean
   ```
-- To see Aesop's detailed search trace and statistics for a fresh goal:
+- To control Aesop search diagnostics for a fresh goal:
   ```bash
-  ./run_lake.sh --trace
+  ./run_lake.sh --trace        # Detailed search trace
+  ./run_lake.sh --stats        # Search statistics only
+  ./run_lake.sh --trace --stats # Both
   ```
-  This runs [TraceSearch.lean](./ProofSearch/TraceSearch.lean), which asks Aesop
-  to prove a goal using the registered safe constructor rule.
+  These options run [TraceSearch.lean](./ProofSearch/TraceSearch.lean), which
+  asks Aesop to prove a goal using the registered safe constructor rule. An
+  optional Lean filename can be supplied to print its normal output afterward.
 - Results
   <details open="">
     <summary>Output</summary>

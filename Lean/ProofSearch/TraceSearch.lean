@@ -3,7 +3,8 @@ import SearchTuning
 /-!
 # Aesop Search Trace / Date : 2026.12.11
 
-Run this file with `./run_lake.sh --trace` to see Aesop search a fresh goal.
+Run this file through `./run_lake.sh --trace` or `--stats` to inspect Aesop
+search on a fresh goal.
 -/
 
 namespace TraceSearch
