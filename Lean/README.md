@@ -40,9 +40,9 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   - For `BinaryExpansion`:
     ```bash
     cd ../BinaryExpansion
-    ./run_lake.sh --run Main.lean
+    ./run_lake.sh Main.lean
     ```
-    Omit `--run` to build the binary-expansion proof modules without printing the Main summary.
+    Like `AppliedLogic`, this runner passes the selected file to `lake env lean --run`; `Main.lean` defines `main`.
   - Both projects use Lean 4.36.0, Batteries, and Aesop without depending on Mathlib.
   - To type-check a Lean file without running `main`, use `lake env lean <LeanFile.lean>` from the relevant project directory.
 
@@ -68,7 +68,7 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
 - Build and run from this directory:
   ```bash
   cd BinaryExpansion
-  ./run_lake.sh --run Main.lean
+  ./run_lake.sh Main.lean
   ```
 - Check the axiom dependencies separately:
   ```bash
@@ -77,7 +77,7 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   ```
 - Main output
   <details open="">
-    <summary><code>./run_lake.sh --run Main.lean</code></summary>
+    <summary><code>./run_lake.sh Main.lean</code></summary>
 
   ```text
   ============================
