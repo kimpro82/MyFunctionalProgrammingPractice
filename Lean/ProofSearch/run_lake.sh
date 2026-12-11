@@ -3,10 +3,27 @@
 set -euo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
 lake --quiet build
-if [[ "${1:-}" == "--trace" ]]; then
+
+trace=false
+file=""
+for arg in "$@"; do
+  case "$arg" in
+    --trace) trace=true ;;
+    *)
+      if [[ -n "$file" ]]; then
+        echo "Usage: $0 [--trace] [LeanFile.lean]" >&2
+        exit 2
+      fi
+      file="$arg"
+      ;;
+  esac
+done
+file="${file:-Main.lean}"
+
+if [[ "$trace" == true ]]; then
   lake env lean -D trace.aesop=true -D trace.aesop.stats=true --run TraceSearch.lean |
     sed -E 's/^info: [^:]+:[0-9]+:[0-9]+: //'
-else
-  lake env lean --run "$1" |
-    sed -E 's/^info: [^:]+:[0-9]+:[0-9]+: //'
 fi
+
+lake env lean --run "$file" |
+  sed -E 's/^info: [^:]+:[0-9]+:[0-9]+: //'
