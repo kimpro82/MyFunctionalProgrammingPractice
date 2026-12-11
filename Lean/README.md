@@ -63,17 +63,15 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   ```
 - To control Aesop search diagnostics for a fresh goal:
   ```bash
-  ./run_lake.sh --trace                 # Detailed search trace only
-  ./run_lake.sh --stats                 # Search statistics only
-  ./run_lake.sh --trace --stats         # Both diagnostics
-  ./run_lake.sh --trace --run Main.lean # Trace, then run Main
+  ./run_lake.sh --trace
+  ./run_lake.sh --stats
   ```
   These options run [TraceSearch.lean](./ProofSearch/TraceSearch.lean), which
-  asks Aesop to prove a goal using the registered safe constructor rule. A Lean
-  file runs only when explicitly selected with `--run <LeanFile.lean>`.
-- Results
-  <details open="">
-    <summary>Output</summary>
+  asks Aesop to prove a goal using the registered safe constructor rule. They
+  print diagnostics only; `Main.lean` runs only when selected with `--run`.
+- Main output
+  <details>
+    <summary><code>./run_lake.sh --run Main.lean</code></summary>
 
   ```text
   ===================================================
@@ -99,9 +97,35 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   SearchTuning.HasProperty.base
   ```
   </details>
+- Aesop trace output
+  <details>
+    <summary><code>./run_lake.sh --trace</code></summary>
 
+  ```text
+  === Aesop Detailed Search Trace ===
+  [aesop] Initial goal:
+        ⊢ SearchTuning.HasProperty 0
+  ...
+  [aesop] ✅️ 🏁 safe|apply|global|SearchTuning.HasProperty.base
+  [aesop] Rule: [1/safe] safe|apply|global|SearchTuning.HasProperty.base
+  [aesop] Child goals: []
+  [aesop] State: proven
+  Aesop trace example completed.
+  ```
+  </details>
+- Aesop statistics output
+  <details>
+    <summary><code>./run_lake.sh --stats</code></summary>
 
-
+  ```text
+  === Aesop Search Statistics ===
+  [aesop.stats] Total: (varies by run)
+  [aesop.stats] ✅️ Search: (varies by run)
+  [aesop.stats] ✅️ Rule applications: (counts and timings)
+  ...
+  Aesop trace example completed.
+  ```
+  </details>
 ## [Applied Logic (2026.12.09)](#list)
 
 - Practice automated proof search with Aesop and standard utilities from Batteries, without Mathlib
