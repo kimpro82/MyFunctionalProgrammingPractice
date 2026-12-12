@@ -79,14 +79,23 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
     ∃ exponents, BinaryExistence.valueOfExponents exponents = n :=
   fun n => Exists.intro (BinaryExistence.exponents n) (BinaryExistence.exponents_value n)
 
-  === Concrete Example ===
-  theorem BinaryExistence.concrete_binary_7 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 7) = 7 :=
-  BinaryExistence.exponents_value 7
+  === Concrete Examples ===
+  theorem BinaryExistence.concrete_binary_2026 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 2026) = 2026 :=
+  BinaryExistence.exponents_value 2026
+  2026: [1, 3, 5, 6, 7, 8, 9, 10]
+  theorem BinaryExistence.concrete_binary_12345 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 12345) = 12345 :=
+  BinaryExistence.exponents_value 12345
+  12345: [0, 3, 4, 5, 12, 13]
+  theorem BinaryExistence.concrete_binary_65535 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 65535) = 65535 :=
+  BinaryExistence.exponents_value 65535
+  65535: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
-  === Canonical Uniqueness ===
-  theorem BinaryUniqueness.canonical_expansion_unique : ∀ (n : Nat) (left right : List Nat),
-    left = BinaryExistence.exponents n → right = BinaryExistence.exponents n → left = right :=
-  fun n left right hleft hright => Eq.symm hleft ▸ Eq.symm hright ▸ of_eq_true (eq_self (BinaryExistence.exponents n))
+  === Uniqueness for Strictly Increasing Expansions ===
+  BinaryUniqueness.strictly_increasing_expansions_unique (left right : List Nat)
+    (hleft : List.Pairwise (fun x1 x2 => x1 < x2) left)
+    (hright : List.Pairwise (fun x1 x2 => x1 < x2) right)
+    (hvalue : BinaryExistence.valueOfExponents left =
+      BinaryExistence.valueOfExponents right) : left = right
 
   Binary expansion proofs compiled and ran successfully.
   ```

@@ -23,8 +23,8 @@ output commands separate the generated proof terms for readability.
 #print BinaryExistence.concrete_binary_65535
 #eval IO.println s!"65535: {BinaryExistence.exponents 65535}"
 #eval IO.println ""
-#eval IO.println "=== Canonical Uniqueness ==="
-#print BinaryUniqueness.canonical_expansion_unique
+#eval IO.println "=== Uniqueness for Strictly Increasing Expansions ==="
+#check BinaryUniqueness.strictly_increasing_expansions_unique
 #eval IO.println ""
 
 def main : IO Unit := do
