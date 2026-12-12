@@ -8,4 +8,5 @@ axioms used by the main theorems without adding audit output to normal builds.
 -/
 
 #print axioms BinaryExistence.exists_binary_expansion
-#print axioms BinaryUniqueness.strictly_increasing_expansions_unique
+#print axioms BinaryExistence.exists_duplicate_free_binary_expansion
+#print axioms BinaryUniqueness.expansions_unique_up_to_permutation

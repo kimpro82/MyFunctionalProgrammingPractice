@@ -61,6 +61,44 @@ termination_by n => n
 decreasing_by
   all_goals omega
 
+theorem exponents_pairwise : ∀ n, List.Pairwise (· < ·) (exponents n)
+  | 0 => by simp [exponents]
+  | n + 1 => by
+      simp only [exponents]
+      split
+      · apply List.Pairwise.cons
+        · intro e he
+          cases List.mem_map.mp he with
+          | intro e' he' =>
+              cases he' with
+              | intro hm heq =>
+                  rw [← heq]
+                  omega
+        · exact List.Pairwise.map (fun e => e + 1) (by intro a b hab; omega)
+            (exponents_pairwise ((n + 1) / 2))
+      · exact List.Pairwise.map (fun e => e + 1) (by intro a b hab; omega)
+          (exponents_pairwise ((n + 1) / 2))
+termination_by n => n
+decreasing_by
+  all_goals omega
+
+private theorem pairwise_lt_nodup {xs : List Nat}
+    (h : List.Pairwise (· < ·) xs) : xs.Nodup := by
+  induction xs with
+  | nil => simp
+  | cons a xs ih =>
+      have hp := List.pairwise_cons.mp h
+      apply List.nodup_cons.mpr
+      constructor
+      · intro hm
+        have haa := hp.1 a hm
+        omega
+      · exact ih hp.2
+
+theorem exists_duplicate_free_binary_expansion (n : Nat) :
+    ∃ xs, xs.Nodup ∧ valueOfExponents xs = n := by
+  exact ⟨exponents n, pairwise_lt_nodup (exponents_pairwise n), exponents_value n⟩
+
 attribute [aesop safe] exponents_value
 
 /-- Every natural number has an exponent list whose powers sum to that number. -/

@@ -3,9 +3,7 @@ import BinaryExistence
 /-!
 # Binary Expansion Uniqueness / Date : 2026.12.10
 
-An exponent list is unique when its exponents are strictly increasing. This
-condition rules out duplicate powers and fixes the least-significant-bit-first
-order used by `BinaryExistence.exponents`.
+An expansion is unique up to ordering when each exponent occurs at most once.
 -/
 
 namespace BinaryUniqueness
@@ -222,13 +220,86 @@ private theorem increasing_expansions_unique_aux :
                     congrArg (List.map (· + 1)) hdownEq
                   _ = b :: ys := hrightShift
 
-theorem strictly_increasing_expansions_unique (left right : List Nat)
+private theorem strictly_increasing_expansions_unique (left right : List Nat)
     (hleft : List.Pairwise (· < ·) left)
     (hright : List.Pairwise (· < ·) right)
     (hvalue : valueOfExponents left = valueOfExponents right) :
     left = right := by
   exact increasing_expansions_unique_aux (valueOfExponents left) left right
     hleft hright rfl hvalue.symm
+
+private def natLeBool (a b : Nat) : Bool := decide (a ≤ b)
+
+private theorem valueOfExponents_perm {left right : List Nat}
+    (h : left.Perm right) :
+    valueOfExponents left = valueOfExponents right := by
+  induction h with
+  | nil => rfl
+  | cons exponent h ih => simp [valueOfExponents, ih]
+  | swap a b xs => simp only [valueOfExponents]; omega
+  | trans h₁ h₂ ih₁ ih₂ => exact ih₁.trans ih₂
+
+private theorem pairwise_le_nodup_implies_lt {xs : List Nat}
+    (hle : List.Pairwise (· ≤ ·) xs) (hnodup : xs.Nodup) :
+    List.Pairwise (· < ·) xs := by
+  induction xs with
+  | nil => exact List.Pairwise.nil
+  | cons x xs ih =>
+      have hpairwise := List.pairwise_cons.mp hle
+      have hnodup' := List.nodup_cons.mp hnodup
+      apply List.Pairwise.cons
+      · intro y hy
+        have hxy := hpairwise.1 y hy
+        have hne : x ≠ y := by
+          intro heq
+          apply hnodup'.1
+          simpa [heq] using hy
+        omega
+      · exact ih hpairwise.2 hnodup'.2
+
+/-- Two duplicate-free exponent lists with the same value differ only by order. -/
+theorem expansions_unique_up_to_permutation (left right : List Nat)
+    (hleft : left.Nodup) (hright : right.Nodup)
+    (hvalue : valueOfExponents left = valueOfExponents right) :
+    left.Perm right := by
+  let sortedLeft := List.mergeSort left natLeBool
+  let sortedRight := List.mergeSort right natLeBool
+  have htrans : ∀ a b c : Nat,
+      natLeBool a b = true → natLeBool b c = true → natLeBool a c = true := by
+    intro a b c hab hbc
+    simp [natLeBool] at hab hbc ⊢
+    omega
+  have htotal : ∀ a b : Nat, (natLeBool a b || natLeBool b a) = true := by
+    intro a b
+    simp [natLeBool]
+    omega
+  have hleftSortedLe : List.Pairwise (· ≤ ·) sortedLeft := by
+    simpa [sortedLeft, natLeBool] using
+      List.pairwise_mergeSort htrans htotal left
+  have hrightSortedLe : List.Pairwise (· ≤ ·) sortedRight := by
+    simpa [sortedRight, natLeBool] using
+      List.pairwise_mergeSort htrans htotal right
+  have hleftPerm : sortedLeft.Perm left := List.mergeSort_perm left natLeBool
+  have hrightPerm : sortedRight.Perm right := List.mergeSort_perm right natLeBool
+  have hleftSortedNodup : sortedLeft.Nodup :=
+    (List.Perm.nodup_iff hleftPerm).2 hleft
+  have hrightSortedNodup : sortedRight.Nodup :=
+    (List.Perm.nodup_iff hrightPerm).2 hright
+  have hleftSorted :=
+    pairwise_le_nodup_implies_lt hleftSortedLe hleftSortedNodup
+  have hrightSorted :=
+    pairwise_le_nodup_implies_lt hrightSortedLe hrightSortedNodup
+  have hsortedValue : valueOfExponents sortedLeft = valueOfExponents sortedRight := by
+    calc
+      valueOfExponents sortedLeft = valueOfExponents left :=
+        valueOfExponents_perm hleftPerm
+      _ = valueOfExponents right := hvalue
+      _ = valueOfExponents sortedRight :=
+        (valueOfExponents_perm hrightPerm).symm
+  have hsortedEq :=
+    strictly_increasing_expansions_unique sortedLeft sortedRight
+      hleftSorted hrightSorted hsortedValue
+  exact hleftPerm.symm.trans (hsortedEq.symm ▸ hrightPerm)
 
 theorem equal_values_have_equal_canonical_expansions (n m : Nat)
     (h : n = m) : exponents n = exponents m := by

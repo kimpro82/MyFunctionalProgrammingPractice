@@ -13,7 +13,7 @@ output commands separate the generated proof terms for readability.
 #eval IO.println "============================"
 #eval IO.println ""
 #eval IO.println "=== Existence ==="
-#print BinaryExistence.exists_binary_expansion
+#check BinaryExistence.exists_duplicate_free_binary_expansion
 #eval IO.println ""
 #eval IO.println "=== Concrete Examples ==="
 #print BinaryExistence.concrete_binary_2026
@@ -23,8 +23,8 @@ output commands separate the generated proof terms for readability.
 #print BinaryExistence.concrete_binary_65535
 #eval IO.println s!"65535: {BinaryExistence.exponents 65535}"
 #eval IO.println ""
-#eval IO.println "=== Uniqueness for Strictly Increasing Expansions ==="
-#check BinaryUniqueness.strictly_increasing_expansions_unique
+#eval IO.println "=== Uniqueness up to Reordering ==="
+#check BinaryUniqueness.expansions_unique_up_to_permutation
 #eval IO.println ""
 
 def main : IO Unit := do

@@ -75,9 +75,8 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   ============================
 
   === Existence ===
-  theorem BinaryExistence.exists_binary_expansion : ∀ (n : Nat),
-    ∃ exponents, BinaryExistence.valueOfExponents exponents = n :=
-  fun n => Exists.intro (BinaryExistence.exponents n) (BinaryExistence.exponents_value n)
+  BinaryExistence.exists_duplicate_free_binary_expansion : ∀ (n : Nat),
+    ∃ xs, xs.Nodup ∧ BinaryExistence.valueOfExponents xs = n
 
   === Concrete Examples ===
   theorem BinaryExistence.concrete_binary_2026 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 2026) = 2026 :=
@@ -90,12 +89,12 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   BinaryExistence.exponents_value 65535
   65535: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
-  === Uniqueness for Strictly Increasing Expansions ===
-  BinaryUniqueness.strictly_increasing_expansions_unique (left right : List Nat)
-    (hleft : List.Pairwise (fun x1 x2 => x1 < x2) left)
-    (hright : List.Pairwise (fun x1 x2 => x1 < x2) right)
+  === Uniqueness up to Reordering ===
+  BinaryUniqueness.expansions_unique_up_to_permutation (left right : List Nat)
+    (hleft : left.Nodup)
+    (hright : right.Nodup)
     (hvalue : BinaryExistence.valueOfExponents left =
-      BinaryExistence.valueOfExponents right) : left = right
+      BinaryExistence.valueOfExponents right) : left.Perm right
 
   Binary expansion proofs compiled and ran successfully.
   ```
