@@ -1,0 +1,22 @@
+name = "leanBinaryExpansionPractice"
+version = "0.1.0"
+defaultTargets = ["leanBinaryExpansionPractice"]
+
+[[require]]
+name = "batteries"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "aesop"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "LeanBinaryExpansion"
+srcDir = "."
+roots = ["BinaryExistence", "Main"]
+
+[[lean_exe]]
+name = "leanBinaryExpansionPractice"
+root = "Main"

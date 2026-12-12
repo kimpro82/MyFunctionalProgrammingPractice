@@ -29,20 +29,67 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
     ./check.sh <LeanFile.lean>
     ```
     A `main` function is not required. Lean reports any errors, and the script prints a success message after the file type-checks.
-- Build and run the isolated Aesop/Batteries project from its subdirectory:
-  ```bash
-  lake build
-  ./run_lake.sh Main.lean
-  ```
-  `run_lake.sh` uses `lake env lean --run`, so the selected file must define `main`; `Main.lean` is the project entry point. To type-check an individual scenario file that has no `main`, use `lake env lean <LeanFile.lean>` instead. The isolated Lake project uses Lean 4.36.0, Batteries, and Aesop; it does not depend on Mathlib.
+- Build and run an isolated Aesop/Batteries Lake project:
+  - Usage:
+    ```bash
+    lake build
+    ./run_lake.sh Main.lean
+    ```
+    The runner uses `lake env lean --run`, and `Main.lean` defines `main`.
+  - Both projects use Lean 4.36.0, Batteries, and Aesop without depending on Mathlib.
+  - To type-check a Lean file without running `main`, use `lake env lean <LeanFile.lean>` from the relevant project directory.
 
 
 ### \<List>
 
+- [Binary Expansion (2026.12.10)](#binary-expansion-20261210)
 - [Applied Logic (2026.12.09)](#applied-logic-20261209)
 - [Basic Proofs (2026.11.29)](#basic-proofs-20261129)
 - [Fibonacci Sequence (2026.11.23)](#fibonacci-sequence-20261123)
 
+
+
+## [Binary Expansion (2026.12.10)](#list)
+
+- Prove that every natural number has a representation as a sum of powers of two, using Lean 4, Aesop, and Batteries without Mathlib. Uniqueness is intentionally excluded because its proof was too complex for this project's scope.
+- Each Lean module has a dated docstring and comments describing its definitions and proof strategy.
+- Model binary expansions as exponent lists stored least-significant exponent first:
+  - [BinaryExistence.lean](./BinaryExpansion/BinaryExistence.lean): recursively construct an expansion using parity and division by two, prove its value, and check concrete examples with Aesop
+  - [AxiomAudit.lean](./BinaryExpansion/AxiomAudit.lean): inspect the axioms used by selected theorems
+- [Main.lean](./BinaryExpansion/Main.lean) prints representative checked theorems and proof terms.
+- Build and run from this directory:
+  ```bash
+  cd BinaryExpansion
+  ./run_lake.sh Main.lean
+  ```
+- Check the axiom dependencies separately:
+  ```bash
+  lake build
+  lake env lean AxiomAudit.lean
+  ```
+- Main output
+  ```text
+  ============================
+  Lean Binary Expansion Proofs
+  ============================
+
+  === Existence ===
+  BinaryExistence.exists_duplicate_free_binary_expansion : ∀ (n : Nat),
+    ∃ xs, xs.Nodup ∧ BinaryExistence.valueOfExponents xs = n
+
+  === Concrete Examples ===
+  theorem BinaryExistence.concrete_binary_604 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 604) = 604 :=
+  BinaryExistence.exponents_value 604
+  604: [2, 3, 4, 6, 9]
+  theorem BinaryExistence.concrete_binary_1203 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 1203) = 1203 :=
+  BinaryExistence.exponents_value 1203
+  1203: [0, 1, 4, 5, 7, 10]
+  theorem BinaryExistence.concrete_binary_292513 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 292513) = 292513 :=
+  BinaryExistence.exponents_value 292513
+  292513: [0, 5, 7, 9, 10, 12, 13, 14, 18]
+
+  Binary expansion proofs compiled and ran successfully.
+  ```
 
 
 ## [Applied Logic (2026.12.09)](#list)
