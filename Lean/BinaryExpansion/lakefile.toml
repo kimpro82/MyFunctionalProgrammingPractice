@@ -15,7 +15,7 @@ rev = "v4.36.0"
 [[lean_lib]]
 name = "LeanBinaryExpansion"
 srcDir = "."
-roots = ["BinaryExistence", "BinaryUniqueness", "Main"]
+roots = ["BinaryExistence", "Main"]
 
 [[lean_exe]]
 name = "leanBinaryExpansionPractice"

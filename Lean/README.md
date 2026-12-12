@@ -51,11 +51,10 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
 
 ## [Binary Expansion (2026.12.10)](#list)
 
-- Prove existence and canonical uniqueness of binary expansions with Lean 4, using Aesop for concrete examples and Batteries, without Mathlib.
+- Prove that every natural number has a representation as a sum of powers of two, using Lean 4, Aesop, and Batteries without Mathlib. Uniqueness is intentionally excluded because its proof was too complex for this project's scope.
 - Each Lean module has a dated docstring and comments describing its definitions and proof strategy.
 - Model binary expansions as exponent lists stored least-significant exponent first:
   - [BinaryExistence.lean](./BinaryExpansion/BinaryExistence.lean): recursively construct an expansion using parity and division by two, prove its value, and check concrete examples with Aesop
-  - [BinaryUniqueness.lean](./BinaryExpansion/BinaryUniqueness.lean): establish equality for lists assumed to be the canonical output of the expansion function; this is not uniqueness for arbitrary equal-valued exponent lists
   - [AxiomAudit.lean](./BinaryExpansion/AxiomAudit.lean): inspect the axioms used by selected theorems
 - [Main.lean](./BinaryExpansion/Main.lean) prints representative checked theorems and proof terms.
 - Build and run from this directory:
@@ -88,13 +87,6 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
   theorem BinaryExistence.concrete_binary_65535 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 65535) = 65535 :=
   BinaryExistence.exponents_value 65535
   65535: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
-
-  === Uniqueness up to Reordering ===
-  BinaryUniqueness.expansions_unique_up_to_permutation (left right : List Nat)
-    (hleft : left.Nodup)
-    (hright : right.Nodup)
-    (hvalue : BinaryExistence.valueOfExponents left =
-      BinaryExistence.valueOfExponents right) : left.Perm right
 
   Binary expansion proofs compiled and ran successfully.
   ```

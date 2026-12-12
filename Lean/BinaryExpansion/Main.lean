@@ -1,5 +1,4 @@
 import BinaryExistence
-import BinaryUniqueness
 
 /-!
 # Binary Expansion Results / Date : 2026.12.10
@@ -22,9 +21,6 @@ output commands separate the generated proof terms for readability.
 #eval IO.println s!"12345: {BinaryExistence.exponents 12345}"
 #print BinaryExistence.concrete_binary_65535
 #eval IO.println s!"65535: {BinaryExistence.exponents 65535}"
-#eval IO.println ""
-#eval IO.println "=== Uniqueness up to Reordering ==="
-#check BinaryUniqueness.expansions_unique_up_to_permutation
 #eval IO.println ""
 
 def main : IO Unit := do
