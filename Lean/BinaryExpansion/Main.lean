@@ -15,12 +15,24 @@ output commands separate the generated proof terms for readability.
 #check BinaryExistence.exists_duplicate_free_binary_expansion
 #eval IO.println ""
 #eval IO.println "=== Concrete Examples ==="
-#print BinaryExistence.concrete_binary_2026
-#eval IO.println s!"2026: {BinaryExistence.exponents 2026}"
-#print BinaryExistence.concrete_binary_12345
-#eval IO.println s!"12345: {BinaryExistence.exponents 12345}"
-#print BinaryExistence.concrete_binary_65535
-#eval IO.println s!"65535: {BinaryExistence.exponents 65535}"
+#print BinaryExistence.concrete_binary_0
+#eval IO.println s!"0: {BinaryExistence.exponents 0}"
+#print BinaryExistence.concrete_binary_1
+#eval IO.println s!"1: {BinaryExistence.exponents 1}"
+#print BinaryExistence.concrete_binary_2
+#eval IO.println s!"2: {BinaryExistence.exponents 2}"
+#print BinaryExistence.concrete_binary_3
+#eval IO.println s!"3: {BinaryExistence.exponents 3}"
+#print BinaryExistence.concrete_binary_4
+#eval IO.println s!"4: {BinaryExistence.exponents 4}"
+#print BinaryExistence.concrete_binary_5
+#eval IO.println s!"5: {BinaryExistence.exponents 5}"
+#print BinaryExistence.concrete_binary_604
+#eval IO.println s!"604: {BinaryExistence.exponents 604}"
+#print BinaryExistence.concrete_binary_1203
+#eval IO.println s!"1203: {BinaryExistence.exponents 1203}"
+#print BinaryExistence.concrete_binary_292513
+#eval IO.println s!"292513: {BinaryExistence.exponents 292513}"
 #eval IO.println ""
 
 def main : IO Unit := do

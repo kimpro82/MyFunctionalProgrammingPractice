@@ -78,15 +78,33 @@ I was inspired by a post [Lean verification of the Riemann Hypothesis (2026.11.2
     ∃ xs, xs.Nodup ∧ BinaryExistence.valueOfExponents xs = n
 
   === Concrete Examples ===
-  theorem BinaryExistence.concrete_binary_2026 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 2026) = 2026 :=
-  BinaryExistence.exponents_value 2026
-  2026: [1, 3, 5, 6, 7, 8, 9, 10]
-  theorem BinaryExistence.concrete_binary_12345 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 12345) = 12345 :=
-  BinaryExistence.exponents_value 12345
-  12345: [0, 3, 4, 5, 12, 13]
-  theorem BinaryExistence.concrete_binary_65535 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 65535) = 65535 :=
-  BinaryExistence.exponents_value 65535
-  65535: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  theorem BinaryExistence.concrete_binary_0 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 0) = 0 :=
+  BinaryExistence.exponents_value 0
+  0: []
+  theorem BinaryExistence.concrete_binary_1 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 1) = 1 :=
+  BinaryExistence.exponents_value 1
+  1: [0]
+  theorem BinaryExistence.concrete_binary_2 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 2) = 2 :=
+  BinaryExistence.exponents_value 2
+  2: [1]
+  theorem BinaryExistence.concrete_binary_3 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 3) = 3 :=
+  BinaryExistence.exponents_value 3
+  3: [0, 1]
+  theorem BinaryExistence.concrete_binary_4 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 4) = 4 :=
+  BinaryExistence.exponents_value 4
+  4: [2]
+  theorem BinaryExistence.concrete_binary_5 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 5) = 5 :=
+  BinaryExistence.exponents_value 5
+  5: [0, 2]
+  theorem BinaryExistence.concrete_binary_604 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 604) = 604 :=
+  BinaryExistence.exponents_value 604
+  604: [2, 3, 4, 6, 9]
+  theorem BinaryExistence.concrete_binary_1203 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 1203) = 1203 :=
+  BinaryExistence.exponents_value 1203
+  1203: [0, 1, 4, 5, 7, 10]
+  theorem BinaryExistence.concrete_binary_292513 : BinaryExistence.valueOfExponents (BinaryExistence.exponents 292513) = 292513 :=
+  BinaryExistence.exponents_value 292513
+  292513: [0, 5, 7, 9, 10, 12, 13, 14, 18]
 
   Binary expansion proofs compiled and ran successfully.
   ```
