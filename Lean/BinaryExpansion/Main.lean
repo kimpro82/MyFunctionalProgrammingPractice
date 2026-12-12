@@ -15,8 +15,13 @@ output commands separate the generated proof terms for readability.
 #eval IO.println "=== Existence ==="
 #print BinaryExistence.exists_binary_expansion
 #eval IO.println ""
-#eval IO.println "=== Concrete Example ==="
-#print BinaryExistence.concrete_binary_7
+#eval IO.println "=== Concrete Examples ==="
+#eval (2026, BinaryExistence.exponents 2026,
+  BinaryExistence.valueOfExponents (BinaryExistence.exponents 2026))
+#eval (12345, BinaryExistence.exponents 12345,
+  BinaryExistence.valueOfExponents (BinaryExistence.exponents 12345))
+#eval (65535, BinaryExistence.exponents 65535,
+  BinaryExistence.valueOfExponents (BinaryExistence.exponents 65535))
 #eval IO.println ""
 #eval IO.println "=== Canonical Uniqueness ==="
 #print BinaryUniqueness.canonical_expansion_unique
