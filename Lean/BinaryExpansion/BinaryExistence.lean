@@ -75,5 +75,8 @@ theorem concrete_binary_2 : valueOfExponents (exponents 2) = 2 := by aesop
 theorem concrete_binary_3 : valueOfExponents (exponents 3) = 3 := by aesop
 theorem concrete_binary_6 : valueOfExponents (exponents 6) = 6 := by aesop
 theorem concrete_binary_7 : valueOfExponents (exponents 7) = 7 := by aesop
+theorem concrete_binary_2026 : valueOfExponents (exponents 2026) = 2026 := by aesop
+theorem concrete_binary_12345 : valueOfExponents (exponents 12345) = 12345 := by aesop
+theorem concrete_binary_65535 : valueOfExponents (exponents 65535) = 65535 := by aesop
 
 end BinaryExistence
